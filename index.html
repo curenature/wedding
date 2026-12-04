@@ -61,18 +61,13 @@ html{overflow-x:clip}
 .hero .frame{aspect-ratio:3/4}
 section{padding:4.5rem 0;border-top:1px solid var(--line)}
 .sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
-.sheet .frame:nth-child(2){background:linear-gradient(200deg,var(--sage),var(--surface))}
-.sheet .frame:nth-child(3){background:linear-gradient(120deg,var(--surface),var(--blush))}
-.sheet .frame:nth-child(4){background:linear-gradient(170deg,var(--blush),var(--surface))}
-.sheet .frame:nth-child(5){background:linear-gradient(140deg,var(--sage),var(--blush))}
-.sheet .frame:nth-child(6){background:linear-gradient(210deg,var(--surface),var(--sage))}
-.sheet .wide{grid-column:span 2;aspect-ratio:8/5}
+.sheet img.frame{width:100%;height:auto;object-fit:cover;padding:0;display:block;background:none}
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
 .pkg{background:var(--surface);padding:1.75rem;border-radius:4px;display:flex;flex-direction:column;gap:.75rem}
 .pkg .price{font:1.25rem var(--serif);color:var(--muted)}
 .pkg ul{margin:0;padding-left:1.1rem;color:var(--muted)}
 .pkg li a{color:var(--ink)}
-.pkg.pick{outline:2px solid var(--sage)}
+.pkg.pick{outline:2px solid var(--sage)}.badge{align-self:flex-start;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--sage);color:var(--bg,#111);padding:.2rem .6rem;border-radius:999px;font-weight:600}
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
 .about p{color:var(--muted);max-width:58ch}
 form{display:grid;gap:1rem;max-width:560px;margin-top:2rem}
@@ -90,7 +85,7 @@ summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin:.6rem 0 0}
 .sticky{display:none}
 @media (max-width:760px){.sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;text-align:center;background:var(--btn-bg);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}body{padding-bottom:4rem}}
-@media (max-width:760px){.hero,.about,.pkgs{grid-template-columns:1fr}.sheet{grid-template-columns:1fr 1fr}.sheet .wide{grid-column:span 2}.row{grid-template-columns:1fr}nav{gap:1rem}}
+@media (max-width:760px){.hero,.about,.pkgs{grid-template-columns:1fr}.sheet{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}form{gap:1.25rem}nav{gap:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .logo{display:flex;align-items:center;gap:.75rem}.logo img{width:168px;height:168px;display:block}
 @media (max-width:760px){.logo img{width:140px;height:140px}}
@@ -134,12 +129,12 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
     <h2>Recent weddings</h2>
     <p style="color:var(--muted);max-width:50ch">A few frames from the last season. Full galleries are shared with every inquiry.</p>
     <div class="sheet">
-      <div class="frame wide" role="img" aria-label="Placeholder photo">Ceremony, Minneapolis</div>
-      <div class="frame" role="img" aria-label="Placeholder photo">First look</div>
-      <div class="frame" role="img" aria-label="Placeholder photo">Details</div>
-      <div class="frame" role="img" aria-label="Placeholder photo">Family</div>
-      <div class="frame" role="img" aria-label="Placeholder photo">Reception</div>
-      <div class="frame wide" role="img" aria-label="Placeholder photo">Golden hour portraits</div>
+      <img class="frame" src="gallery-1.jpg" width="900" height="1350" alt="Bride and groom dancing in a brick alley" loading="lazy">
+      <img class="frame" src="gallery-2.jpg" width="900" height="1350" alt="Couple dancing on a rooftop under a stormy sky" loading="lazy">
+      <img class="frame" src="gallery-3.jpg" width="900" height="1350" alt="Bride and groom kiss in sunlight near a river bridge" loading="lazy">
+      <img class="frame" src="gallery-4.jpg" width="900" height="1350" alt="Bride in a golden gown among string lights at night" loading="lazy">
+      <img class="frame" src="gallery-5.jpg" width="900" height="1350" alt="Couple under a clear umbrella on a lakeside dock" loading="lazy">
+      <img class="frame" src="gallery-6.jpg" width="900" height="1350" alt="Couple posing beneath a stained-glass dome in a historic hall" loading="lazy">
     </div>
   </section>
 
@@ -182,7 +177,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
     <h2>Packages &amp; pricing</h2>
     <p style="color:var(--muted);max-width:56ch">Simply choose how many hours your event will include. Every collection comes with everything below.</p>
     <div class="pkgs">
-      <div class="pkg"><h3>Collection 6</h3><div class="price">$3,800</div><ul><li>6 hours of coverage</li><li>1 to 2 locations</li></ul></div><div class="pkg"><h3>Collection 8</h3><div class="price">$4,200</div><ul><li>8 hours of coverage</li><li>1 to 2 locations</li></ul></div><div class="pkg"><h3>Collection 10</h3><div class="price">$4,800</div><ul><li>10 hours of coverage</li><li>1 to 3 locations</li></ul></div>
+      <div class="pkg"><h3>Collection 6</h3><div class="price">$3,800</div><ul><li>6 hours of coverage</li><li>1 to 2 locations</li></ul></div><div class="pkg pick" style="position:relative"><span class="badge">Most Popular</span><h3>Collection 8</h3><div class="price">$4,200</div><ul><li>8 hours of coverage</li><li>1 to 2 locations</li></ul></div><div class="pkg"><h3>Collection 10</h3><div class="price">$4,800</div><ul><li>10 hours of coverage</li><li>1 to 3 locations</li></ul></div>
     </div>
     <div class="pkg" style="margin-top:1.25rem"><h3>Included in every collection</h3><ul><li>An in-person or phone meeting within a month or so of booking, to get to know each other and hear your vision</li><li>An engagement session with 60 images delivered via online gallery</li><li>A wedding day timeline walkthrough, so there’s enough time for what matters most to you</li><li>Direct access to me anytime between now and your wedding</li><li>A phone call the week of your wedding to confirm the timeline and details</li><li>700 high-res digital images for printing and online sharing, print release included for albums, wall art and thank-you cards</li><li>Images delivered via online gallery 3 to 4 weeks after the wedding</li></ul><a class="btn" href="#inquire" style="align-self:flex-start">Check Your Date</a></div>
     <div class="pkg" style="margin-top:1.25rem"><h3>Optional add-on: second photographer</h3><p style="margin:.25rem 0 0;color:var(--muted)">I shoot solo by default. If your day calls for a second photographer, add one for <strong style="color:var(--ink)">$75 per hour</strong> of your collection’s coverage: $450 with Collection 6, $600 with Collection 8 or $750 with Collection 10.</p></div>
@@ -238,7 +233,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 <footer>
   <span>© 2026 ChromaGlow Studio LLC</span>
   <span>hello@chromaglow.studio · chromaglow.studio · Serving Minneapolis, St. Paul and the Twin Cities suburbs</span>
-  <span style="flex-basis:100%"><a href="minneapolis-wedding-photographer.html">Minneapolis wedding photographer</a> · <a href="st-paul-wedding-photographer.html">St. Paul wedding photographer</a> · <a href="edina-wedding-photographer.html">Edina wedding photographer</a> · <a href="bloomington-wedding-photographer.html">Bloomington wedding photographer</a></span><span style="flex-basis:100%">Planning guides: <a href="guides/moody-vs-light-and-airy-wedding-photography.html">Moody vs. light and airy</a> · <a href="guides/winter-wedding-photography-timeline-minnesota.html">Winter wedding timeline</a> · <a href="guides/summer-wedding-photography-timeline-minnesota.html">Summer wedding timeline</a></span>
+  <span style="flex-basis:100%">Locations: <a href="minneapolis-wedding-photographer.html">Minneapolis wedding photographer</a> · <a href="st-paul-wedding-photographer.html">St. Paul wedding photographer</a> · <a href="edina-wedding-photographer.html">Edina wedding photographer</a> · <a href="bloomington-wedding-photographer.html">Bloomington wedding photographer</a></span><span style="flex-basis:100%">Planning guides: <a href="guides/moody-vs-light-and-airy-wedding-photography.html">Moody vs. light and airy</a> · <a href="guides/winter-wedding-photography-timeline-minnesota.html">Winter wedding timeline</a> · <a href="guides/summer-wedding-photography-timeline-minnesota.html">Summer wedding timeline</a></span>
 </footer>
 </div>
 <a class="sticky" href="#inquire">Check Your Date</a>
