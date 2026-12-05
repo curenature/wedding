@@ -32,7 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(
 a{color:inherit}
 :focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
-header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0 1.5rem}
 .logo{font:1.5rem var(--serif);text-decoration:none}
 nav{display:flex;gap:1.5rem;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}
@@ -61,6 +61,14 @@ html{overflow-x:clip}
 .hero .frame{aspect-ratio:3/4}
 section{padding:4.5rem 0;border-top:1px solid var(--line)}
 .sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.carousel{position:relative;margin-top:2.5rem}
+.car-track{align-items:center;list-style:none;margin:0;padding:0;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track li{flex:0 0 calc((100% - 1rem)/2);scroll-snap-align:start}
+.car-track img{width:100%;height:auto;border-radius:4px;display:block}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.75rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 .2rem}
+.car-btn.prev{left:.5rem}.car-btn.next{right:.5rem}.car-btn[disabled]{opacity:.35;cursor:default}
+@media (max-width:760px){.car-track li{flex-basis:88%}.car-btn{width:44px;height:44px}}.car-more{margin:1.25rem 0 0}
 .sheet img.frame{width:100%;height:auto;object-fit:cover;padding:0;display:block;background:none}
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
 .pkg{background:var(--surface);padding:1.75rem;border-radius:4px;display:flex;flex-direction:column;gap:.75rem}
@@ -83,7 +91,7 @@ blockquote.pkg{margin:0}.who{padding:0;border:0;display:block;font-size:.9rem}
 details{border-bottom:1px solid var(--line);padding:1rem 0}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin:.6rem 0 0}
-.sticky{display:none}
+.sticky{display:none}.hdr-cta{display:flex;justify-content:flex-end;margin:-3.25rem 0 1rem;position:relative;z-index:2}.navcta{display:none}@media (max-width:760px){.hdr-cta{display:none}.navcta{display:block}}
 @media (max-width:760px){.sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;text-align:center;background:var(--btn-bg);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}body{padding-bottom:4rem}}
 @media (max-width:760px){.hero,.about,.pkgs{grid-template-columns:1fr}.sheet{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}form{gap:1.25rem}nav{gap:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -114,6 +122,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
 <nav id="mainnav" aria-label="Main"><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#packages">Packages</a><a href="about/index.html">About</a><a class="navcta" href="#inquire">Check Your Date</a></nav>
 </header>
+<div class="hdr-cta"><a class="btn" href="#inquire">Check Your Date</a></div>
 
 <main id="top">
   <div class="hero-title bleed"><h1>Twin Cities wedding photographer for days that feel like <em>yours</em></h1></div>
@@ -128,14 +137,12 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
   <section id="work">
     <h2>Recent weddings</h2>
     <p style="color:var(--muted);max-width:50ch">A few frames from the last season. Full galleries are shared with every inquiry.</p>
-    <div class="sheet">
-      <img class="frame" src="gallery-1.jpg" width="900" height="1350" alt="Bride and groom dancing in a brick alley" loading="lazy">
-      <img class="frame" src="gallery-2.jpg" width="900" height="1350" alt="Couple dancing on a rooftop under a stormy sky" loading="lazy">
-      <img class="frame" src="gallery-3.jpg" width="900" height="1350" alt="Bride and groom kiss in sunlight near a river bridge" loading="lazy">
-      <img class="frame" src="gallery-4.jpg" width="900" height="1350" alt="Bride in a golden gown among string lights at night" loading="lazy">
-      <img class="frame" src="gallery-5.jpg" width="900" height="1350" alt="Couple under a clear umbrella on a lakeside dock" loading="lazy">
-      <img class="frame" src="gallery-6.jpg" width="900" height="1350" alt="Couple posing beneath a stained-glass dome in a historic hall" loading="lazy">
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Recent wedding photos">
+      <button class="car-btn prev" type="button" aria-label="Previous photos">&#8249;</button>
+      <ul class="car-track" tabindex="0"><li><img src="gallery-1.jpg" width="900" height="1350" alt="Bride and groom dancing in a brick alley" loading="lazy" decoding="async"></li><li><img src="gallery-2.jpg" width="900" height="1350" alt="Couple dancing on a rooftop under a stormy sky" loading="lazy" decoding="async"></li><li><img src="gallery-3.jpg" width="900" height="1350" alt="Bride and groom kiss in sunlight near a river bridge" loading="lazy" decoding="async"></li><li><img src="gallery-4.jpg" width="900" height="1350" alt="Bride in a golden gown among string lights at night" loading="lazy" decoding="async"></li><li><img src="gallery-5.jpg" width="900" height="1350" alt="Couple under a clear umbrella on a lakeside dock" loading="lazy" decoding="async"></li><li><img src="gallery-6.jpg" width="900" height="1350" alt="Couple posing beneath a stained-glass dome in a historic hall" loading="lazy" decoding="async"></li></ul>
+      <button class="car-btn next" type="button" aria-label="Next photos">&#8250;</button>
     </div>
+    <p class="car-more"><a href="#venues">Explore the venues I’ve photographed →</a></p>
   </section>
 
   <section id="venues">
@@ -237,6 +244,14 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 </footer>
 </div>
 <a class="sticky" href="#inquire">Check Your Date</a>
+<script>
+(function(){var t=document.querySelector('.car-track');if(!t)return;var p=document.querySelector('.car-btn.prev'),n=document.querySelector('.car-btn.next');
+function upd(){p.disabled=t.scrollLeft<=2;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2}
+function go(d){var li=t.querySelector('li');t.scrollBy({left:d*(li.getBoundingClientRect().width+16),behavior:'smooth'})}
+p.addEventListener('click',function(){go(-1)});n.addEventListener('click',function(){go(1)});
+t.addEventListener('scroll',upd,{passive:true});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+window.addEventListener('resize',upd);upd()})();
+</script>
 <script>
 // CONTACT FORM SETUP: paste your Formspree (or similar) endpoint between the quotes below,
 // for example "https://formspree.io/f/abcdwxyz". While it is empty, the form opens the visitor's email app instead.
