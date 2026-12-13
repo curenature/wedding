@@ -93,6 +93,7 @@ section{padding:4.5rem 0;border-top:1px solid var(--line)}
 .pkg .price{font:1.25rem var(--serif);color:var(--muted)}
 .pkg ul{margin:0;padding-left:1.1rem;color:var(--muted)}
 .pkg li a{color:var(--ink)}
+.pkgs.four{grid-template-columns:repeat(4,1fr)}@media (max-width:1000px){.pkgs.four{grid-template-columns:1fr 1fr}}@media (max-width:760px){.pkgs.four{grid-template-columns:1fr}}
 .pkg.pick{outline:2px solid var(--sage)}.badge{align-self:flex-start;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--sage);color:var(--bg,#111);padding:.2rem .6rem;border-radius:999px;font-weight:600}
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
 .about p{color:var(--muted);max-width:58ch}
@@ -200,9 +201,10 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
   <section id="packages">
     <h2>Packages &amp; pricing</h2>
     <p style="color:var(--muted);max-width:56ch">Simply choose how many hours your day will include. Every wedding collection comes with an <a href="engagement-sessions/">engagement session</a>, a timeline walkthrough and 700 high-res images with a print release.</p>
-    <div class="pkgs">
+    <div class="pkgs four">
       <div class="pkg pick"><h3>Wedding collections</h3><div class="price">From $3,800</div><ul><li>6, 8 or 10 hours of coverage</li><li>Engagement session included</li><li>Gallery in 3 to 4 weeks</li></ul></div>
       <div class="pkg" id="elopements"><h3>Elopements</h3><div class="price">From $1,600</div><ul><li>2, 3 or 4 hours of coverage</li><li>Help choosing your spot</li><li>Gallery in 2 to 3 weeks</li></ul></div>
+      <div class="pkg" id="ceremony"><h3>Ceremony Coverage</h3><div class="price">$1,400</div><ul><li>2 hours of coverage</li><li>Ceremony, family formals and couple portraits</li><li>Gallery in 2 weeks</li><li><a href="packages/#ceremony">See what’s included</a></li></ul></div>
       <div class="pkg"><h3>Second photographer</h3><div class="price">$75 per hour</div><ul><li>Optional add-on</li><li>Matches your collection’s hours</li></ul></div>
     </div>
     <p style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn" href="packages/">See packages and pricing</a> <a class="btn btn-ghost" href="#inquire">Check Your Date</a></p>
