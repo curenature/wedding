@@ -151,6 +151,8 @@ a{text-decoration:none}
 
 .esign{max-width:640px}
 .esign form{max-width:none}
+.esign [hidden]{display:none!important}
+.esign .prefilled{color:var(--muted);margin:0}
 .esign .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;color:var(--muted)}
 .esign .check input{width:1.2rem;height:1.2rem;margin:.2rem 0 0;padding:0;flex:none;accent-color:var(--sage)}
 .esign .sig-input{font:italic 1.9rem/1.2 var(--serif);padding:.5rem .75rem}
@@ -356,6 +358,15 @@ var q=new URLSearchParams(location.search);
 function pre(n,v){var el=form.elements[n];if(el&&v)el.value=v;}
 pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));pre('phone',q.get('phone'));pre('mailing_address',q.get('address'));pre('emergency_contact',q.get('emergency'));
 var pk=q.get('package');if(pk){var sel=form.elements['package'];for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.toLowerCase().indexOf(pk.toLowerCase())===0){sel.selectedIndex=i;break;}}}
+// Details that came from the link are already shown in Schedule A, so hide their boxes (they are still sent with the form).
+var hid=[];['client_1_name','client_2_name','email','client_2_email','phone','mailing_address','emergency_contact','wedding_date','package'].forEach(function(n){var el=form.elements[n];if(el&&el.value){var l=el.closest('label');l.hidden=true;hid.push(l);}});
+if(hid.length){form.querySelectorAll('.row').forEach(function(r){if(!Array.prototype.some.call(r.children,function(c){return !c.hidden;})){r.hidden=true;hid.push(r);}});
+  var note=document.createElement('p');note.className='prefilled';note.innerHTML='Your details from your quote are filled in under <a href="#schedule">Schedule A</a> above. Something wrong? <a href="#" id="edit-details">Correct your details</a>.';
+  form.insertBefore(note,form.querySelector('.row, fieldset'));
+  [['client_1_name','client_1_signature'],['client_2_name','client_2_signature']].forEach(function(a){var n=form.elements[a[0]];if(!n.value)return;
+    var fs=n.closest('fieldset');fs.querySelector('legend').textContent=n.value;
+    var l=form.elements[a[1]].closest('label');l.firstChild.textContent='Signature: type your full legal name, '+n.value;});
+  document.getElementById('edit-details').addEventListener('click',function(e){e.preventDefault();hid.forEach(function(x){x.hidden=false;});note.hidden=true;});}
 function norm(v){return (v||'').trim().replace(/\s+/g,' ').toLowerCase();}
 // The contract text: sections 1 to 15, Schedule A and the signature section, with spacing normalized.
 var BASE_TEXT;function contractText(){if(BASE_TEXT)return BASE_TEXT;var out=[];document.querySelectorAll('main > section[id]').forEach(function(sec){if(sec.id!=='sign-online')out.push(sec.textContent);});return BASE_TEXT=out.join('\n').replace(/\s+/g,' ').trim();}
