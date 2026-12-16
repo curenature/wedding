@@ -274,7 +274,7 @@ var tot=parseFloat(g('total').replace(/[$,\s]/g,'')),due='';
 if(wd&&type){var d=new Date(wd);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
 var v={'Client name(s)':[[g('names'),g('partner')].filter(Boolean).join(' & ')],
 'Client email and phone':[[g('email'),g('partner_email'),g('phone')].filter(Boolean).join(' · ')],
-'Event type':[type],'Package':[pk],'Event date':[wd?wd.toLocaleDateString('en-US',{dateStyle:'long'}):''],
+'Client mailing address':[g('address')],'Emergency contact (name and phone)':[g('emergency')],'Event type':[type],'Package':[pk],'Event date':[wd?wd.toLocaleDateString('en-US',{dateStyle:'long'}):''],
 'Estimated number of guests':[g('guests')],'Location(s) and addresses':[g('locations')],'Coverage start and end time':[g('coverage')],
 'Add-ons':[g('addons')||(tot>0?'None':'')],'Total fee':[tot>0?money(tot):''],
 'Retainer, due at signing':[pct&&tot>0?String(pct):'',pct&&tot>0?money(Math.round(tot*pct)/100):''],

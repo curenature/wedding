@@ -354,7 +354,7 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='ligh
 (function(){var form=document.getElementById('esign');if(!form)return;
 var q=new URLSearchParams(location.search);
 function pre(n,v){var el=form.elements[n];if(el&&v)el.value=v;}
-pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));pre('phone',q.get('phone'));
+pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));pre('phone',q.get('phone'));pre('mailing_address',q.get('address'));pre('emergency_contact',q.get('emergency'));
 var pk=q.get('package');if(pk){var sel=form.elements['package'];for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.toLowerCase().indexOf(pk.toLowerCase())===0){sel.selectedIndex=i;break;}}}
 function norm(v){return (v||'').trim().replace(/\s+/g,' ').toLowerCase();}
 // The contract text: sections 1 to 15, Schedule A and the signature section, with spacing normalized.
