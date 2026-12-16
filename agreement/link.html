@@ -145,6 +145,10 @@ a{text-decoration:none}
 <h1 style="font-size:clamp(2.2rem,6vw,3.5rem)">Make a signing link</h1>
 <p class="lead">For Andrew: fill this in from the couple’s quote, then copy the link and email it to them. Their names, date, package and price fill in the agreement for them. Nothing here is sent or saved anywhere.</p>
 <form id="mk" onsubmit="return false">
+<fieldset style="border:1px solid var(--line);border-radius:4px;padding:1rem 1.25rem;margin:0"><legend style="font:1.4rem var(--serif);padding:0 .4rem">How will the couple sign?</legend>
+<label style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input type="radio" name="_mode" value="online" checked style="width:1.1rem;height:1.1rem;padding:0;margin:0">Online e-signature: they read and sign on the website</label>
+<label style="display:flex;gap:.6rem;align-items:center;font-weight:400;margin-top:.5rem"><input type="radio" name="_mode" value="paper" style="width:1.1rem;height:1.1rem;padding:0;margin:0">Paper (print): opens the print version with their details filled in</label>
+</fieldset>
 <div class="row"><label>Client 1 full name<input name="names"></label><label>Client 1 email<input type="email" name="email"></label></div>
 <div class="row"><label>Client 2 full name<input name="partner"></label><label>Client 2 email<input type="email" name="partner_email"></label></div>
 <div class="row"><label>Wedding date<input type="date" name="date"></label>
@@ -154,14 +158,17 @@ a{text-decoration:none}
 <div class="row"><label>Coverage start and end time<input name="coverage" placeholder="2:00 PM to 10:00 PM"></label><label>Add-ons<input name="addons" placeholder="Second photographer, 8 hours ($600)"></label></div>
 <label>Link to send<textarea class="out" id="out" readonly></textarea></label>
 <p><button class="btn" type="button" id="copy">Copy link</button> <a class="btn ghost" id="open" href="photography-agreement" target="_blank" rel="noopener">Preview</a></p>
+<p class="fine" id="paper-tip" hidden>For paper: press Preview, then use Print or save as PDF on that page. Print it to sign in person, or email the link or the PDF so the couple can print, sign and send it back.</p>
 <p class="fine" id="msg" role="status"></p>
 <p class="fine">The retainer, balance and balance due date are worked out from the total, package and date. When the signed copy arrives, check that the total in the email matches your quote.</p>
 </form>
 </section></main></div>
 <script>
 (function(){var f=document.getElementById('mk'),o=document.getElementById('out'),a=document.getElementById('open');
-function build(){var q=new URLSearchParams();Array.prototype.forEach.call(f.elements,function(el){if(el.name&&el.value.trim())q.set(el.name,el.value.trim());});
-var u='https://chromaglow.studio/agreement/photography-agreement'+(q.toString()?'?'+q.toString():'')+'#sign-online';o.value=u;a.href='photography-agreement'+(q.toString()?'?'+q.toString():'')+'#sign-online';}
+function build(){var q=new URLSearchParams(),paper=f.querySelector('input[name=_mode]:checked').value==='paper';
+Array.prototype.forEach.call(f.elements,function(el){if(el.name&&el.name.charAt(0)!=='_'&&el.value.trim())q.set(el.name,el.value.trim());});
+var page=paper?'photography-agreement-print':'photography-agreement',qs=q.toString()?'?'+q.toString():'',hash=paper?'':'#sign-online';
+o.value='https://chromaglow.studio/agreement/'+page+qs+hash;a.href=page+qs+hash;document.getElementById('paper-tip').hidden=!paper;}
 f.addEventListener('input',build);f.addEventListener('change',build);build();
 document.getElementById('copy').addEventListener('click',function(){var m=document.getElementById('msg');
 (navigator.clipboard?navigator.clipboard.writeText(o.value):Promise.reject()).then(function(){m.textContent='Copied. Paste it into your email to the couple.';},function(){o.select();m.textContent='Select the link above and copy it.';});});})();
