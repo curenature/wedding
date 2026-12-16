@@ -148,6 +148,22 @@ body{font-size:11pt;line-height:1.45;padding:0}
 a{text-decoration:none}
 }
 .tbl-wrap{overflow-x:auto;margin:1rem 0 1.5rem}.pkg-terms{width:100%;border-collapse:collapse;font-size:.95rem}.pkg-terms th,.pkg-terms td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}.pkg-terms thead th{background:var(--surface);font-weight:600}.pkg-terms tbody th{font-weight:600;width:22%}.pkg-terms td{color:var(--muted)}.sched-h{font-size:1.5rem;margin:1.75rem 0 .5rem}@media print{.pkg-terms td{color:#000}.pkg-terms th,.pkg-terms td{border-color:#999}}
+
+.esign{max-width:640px}
+.esign form{max-width:none}
+.esign .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;color:var(--muted)}
+.esign .check input{width:1.2rem;height:1.2rem;margin:.2rem 0 0;padding:0;flex:none;accent-color:var(--sage)}
+.esign .sig-input{font:italic 1.9rem/1.2 var(--serif);padding:.5rem .75rem}
+.esign small{color:var(--muted);font-weight:400}
+.ver{font-size:.9rem;color:var(--muted)}
+.esign fieldset.signer{border:1px solid var(--line);border-radius:4px;padding:1rem 1.25rem 1.25rem;margin:0;display:grid;gap:1rem}
+.esign legend{font:1.4rem var(--serif);padding:0 .4rem}
+.esign .ini{max-width:8ch;text-transform:uppercase}
+.esign .row{align-items:end}
+.signed{background:var(--surface);border-left:3px solid var(--sage);padding:1.25rem 1.5rem;border-radius:4px;margin-top:1.5rem}
+.signed h3{margin-bottom:.5rem}
+.signed p{margin:.3rem 0;color:var(--muted)}
+.signed strong{color:var(--ink)}
 </style></head>
 <body><div class="wrap">
 <header><a class="logo" href="../"><img class="lg-dark" src="../logo.svg" width="168" height="168" alt="ChromaGlow Studio"><img class="lg-light" src="../logo-light.svg" width="168" height="168" alt="ChromaGlow Studio"></a><button class="theme-btn" type="button" aria-label="Switch to light theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
@@ -159,7 +175,7 @@ a{text-decoration:none}
 <section style="border:0;padding-top:1.5rem">
 <h1>Photography Agreement</h1>
 <p class="lead">The one contract for every ChromaGlow Studio booking: wedding collections, elopements and ceremony coverage. The rules are the same for everyone. The terms that depend on your package, such as the retainer, payment dates and delivery time, are in the <a href="#package-terms">package terms table</a> in Schedule A. Your personal copy, with your date and details filled in, is sent to you to sign. Last updated December 15, 2026.</p>
-<div class="toolbar noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button><a class="btn ghost" href="../packages/">See packages</a></div>
+<div class="toolbar noprint"><a class="btn" href="#sign-online">Sign online</a><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button><a class="btn ghost" href="../packages/">See packages</a></div>
 </section>
 <section id="s1"><h2>1. The parties</h2><p>This Photography Agreement (the “Agreement”) is between <strong>ChromaGlow Studio LLC</strong>, a Minnesota limited liability company (“Photographer”), and the person or people named in Schedule A (“Client”). If more than one person signs as Client, each is responsible for the whole Agreement.</p>
 <p>This Agreement covers the wedding, elopement or ceremony described in Schedule A (the “event”). The details of the event, including the package, date, locations, times, price and payment dates, are in <a href="#schedule">Schedule A</a> at the end of this Agreement. Schedule A is part of this Agreement. Where this Agreement says a term depends on the package, the <a href="#package-terms">package terms</a> in Schedule A apply.</p></section><section id="s2"><h2>2. What’s included</h2><p>For the fee in Schedule A, Photographer will provide:</p><ul><li>Photography coverage by Andrew Parfenov for the number of continuous hours in the selected package, at up to the number of locations it includes (see the package terms).</li><li>The planning help, images and extras listed for the selected package in the package terms, with all images delivered in an online gallery with a print release.</li><li>A second photographer, only if listed in Schedule A, at the price shown in the package terms.</li></ul>
@@ -237,11 +253,69 @@ a{text-decoration:none}
 </dl></section>
 <section id="sign"><h2>Signatures</h2>
 <p>By signing, Client confirms they have read and agree to this Agreement, including the non-refundable retainer, the cancellation terms and the image-use terms.</p>
+<p class="ver">Agreement version 2026-12-16</p>
 <div class="sigs">
 <div><div class="sigline"></div><p><strong>Client</strong></p><p>Name: <span class="blank "></span></p><p>Date: <span class="blank "></span></p></div>
 <div><div class="sigline"></div><p><strong>Client</strong></p><p>Name: <span class="blank "></span></p><p>Date: <span class="blank "></span></p></div>
 <div><div class="sigline"></div><p><strong>ChromaGlow Studio LLC</strong></p><p>By: Andrew Parfenov, Owner</p><p>Date: <span class="blank "></span></p></div>
 </div></section>
+<section id="sign-online" class="esign"><h2>Sign online</h2>
+<div id="esign-box" class="noprint">
+<p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. If you’re booking as a couple, each of you types your own name and initials. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
+<form id="esign" action="https://formspree.io/f/mbgydawq" method="POST">
+  <input type="hidden" name="_subject" value="Signed photography agreement">
+  <input type="hidden" name="form_type" value="Signed photography agreement">
+  <input type="hidden" name="agreement_version" value="2026-12-16">
+  <input type="hidden" name="agreement_url" value="https://chromaglow.studio/agreement/photography-agreement">
+  <input type="hidden" name="agreement_text_sha256" value="">
+  <input type="hidden" name="signed_at" value="">
+  <input type="hidden" name="signed_at_local" value="">
+  <input type="hidden" name="time_zone" value="">
+  <input type="hidden" name="device" value="">
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <div class="row">
+    <label>Wedding date<input type="date" name="wedding_date" required></label>
+    <label>Package<select name="package" required><option value="">Choose your package</option><option>Collection 6 (6 hours)</option><option>Collection 8 (8 hours)</option><option>Collection 10 (10 hours)</option><option>Ceremony Coverage (2 hours)</option><option>Elopement 2 (2 hours)</option><option>Elopement 3 (3 hours)</option><option>Elopement 4 (4 hours)</option></select></label>
+  </div>
+  <fieldset class="signer">
+    <legend>Client 1</legend>
+    <div class="row">
+      <label>Full legal name<input name="client_1_name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <span></span>
+    </div>
+    <label>Initials: I understand the retainer is non-refundable and the cancellation terms (sections 3 and 7)<input class="ini" name="client_1_initials" required maxlength="4" autocomplete="off"></label>
+    <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_1_signature" required autocomplete="off" placeholder="Your full name"></label>
+  </fieldset>
+  <fieldset class="signer">
+    <legend>Client 2 <small>(if you’re booking as a couple)</small></legend>
+    <div class="row">
+      <label>Full legal name<input name="client_2_name" autocomplete="off"></label>
+      <label>Email<input type="email" name="client_2_email" autocomplete="off"></label>
+    </div>
+    <label>Initials: I understand the retainer is non-refundable and the cancellation terms (sections 3 and 7)<input class="ini" name="client_2_initials" maxlength="4" autocomplete="off"></label>
+    <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_2_signature" autocomplete="off" placeholder="Partner’s full name"></label>
+  </fieldset>
+  <label class="check"><input type="checkbox" name="privacy_option" value="Yes: do not share our images publicly">Privacy option (section 11): please don’t share our images publicly.</label>
+  <label class="check"><input type="checkbox" name="esign_consent" value="Yes" required><span>I agree to sign this Agreement electronically and to get notices and records by email, under the federal ESIGN Act and Minnesota’s Uniform Electronic Transactions Act. I understand my typed name is my legal signature, that I can ask for a paper copy at no cost, and that I can withdraw this consent for future documents by emailing hello@chromaglow.studio.</span></label>
+  <label class="check"><input type="checkbox" name="agreed" value="Yes" required><span>I have read and agree to this Photography Agreement (version 2026-12-16), including the non-refundable retainer, the cancellation terms and the image-use terms.</span></label>
+  <button class="btn" type="submit">Sign the agreement</button>
+  <p id="esign-status" role="status" style="margin:0;color:var(--muted)"></p>
+</form>
+</div>
+<div id="esign-done" class="signed" hidden tabindex="-1">
+<h3>Signed. One last step</h3>
+<p>Signed by <strong data-f="signers"></strong> on <strong data-f="signed_at_local"></strong>.</p>
+<p>Wedding date: <strong data-f="wedding_date"></strong> · Package: <strong data-f="package"></strong> · Agreement version 2026-12-16</p>
+<p>Contract fingerprint: <strong data-f="hash_short"></strong></p>
+<p><strong>To finish, please send me the confirmation email from your own email address.</strong> The button below opens your email app with the message already written. Just press Send. This confirms it was really you who signed.</p>
+<p class="noprint" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn" id="esign-mail" href="mailto:hello@chromaglow.studio">Send my confirmation email</a><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>
+<p>If the button doesn’t open your email, write to hello@chromaglow.studio from <strong data-f="email"></strong> and say “We confirm we signed the Photography Agreement, version 2026-12-16.” I’ll reply within one business day with your booking details and the retainer invoice.</p>
+</div>
+</section>
 <section class="noprint"><h2>Questions?</h2><p>Email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a> and I’ll be happy to walk you through any part of it. See the <a href="./">client agreement</a> page for a short summary.</p></section>
 </main>
 <footer><span>© 2026 ChromaGlow Studio LLC</span><span><a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a> · Serving Minneapolis, St. Paul and the Twin Cities suburbs</span><span style="flex-basis:100%"><a href="../site-map">Site map</a> · <a href="./">Client agreement</a> · <a href="../privacy">Privacy policy</a> · <a href="../terms">Terms of use</a></span></footer>
@@ -256,5 +330,58 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 (function(){var b=document.querySelector('.theme-btn');if(!b)return;var r=document.documentElement;
 function sync(){var l=r.getAttribute('data-theme')==='light';b.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme')}
 b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}sync()});sync();})();
+</script>
+<script>
+// Online signing: records who signed, when, on what device, and a SHA-256 fingerprint of the exact contract text,
+// sends it to Formspree, then asks the client to confirm from their own email.
+// Prefill from the link, e.g. ?names=Jane%20Doe&partner=Sam%20Lee&date=2027-06-12&package=Collection%208&email=jane@example.com
+(function(){var form=document.getElementById('esign');if(!form)return;
+var q=new URLSearchParams(location.search);
+function pre(n,v){var el=form.elements[n];if(el&&v)el.value=v;}
+pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));
+var pk=q.get('package');if(pk){var sel=form.elements['package'];for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.toLowerCase().indexOf(pk.toLowerCase())===0){sel.selectedIndex=i;break;}}}
+function norm(v){return (v||'').trim().replace(/\s+/g,' ').toLowerCase();}
+// The contract text: sections 1 to 15, Schedule A and the signature section, with spacing normalized.
+function contractText(){var out=[];document.querySelectorAll('main > section[id]').forEach(function(sec){if(sec.id!=='sign-online')out.push(sec.textContent);});return out.join('\n').replace(/\s+/g,' ').trim();}
+function sha256(t){if(!(window.crypto&&crypto.subtle))return Promise.resolve('unavailable');
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});}
+var E=form.elements;
+function check(){
+  E.client_1_signature.setCustomValidity(norm(E.client_1_signature.value)&&norm(E.client_1_signature.value)!==norm(E.client_1_name.value)?'Please type your name exactly as you wrote it above.':'');
+  var two=!!norm(E.client_2_name.value)||!!norm(E.client_2_signature.value)||!!norm(E.client_2_initials.value);
+  ['client_2_name','client_2_signature','client_2_initials'].forEach(function(n){E[n].required=two;});
+  E.client_2_signature.setCustomValidity(two&&norm(E.client_2_signature.value)&&norm(E.client_2_signature.value)!==norm(E.client_2_name.value)?'Please type your name exactly as you wrote it above.':'');
+}
+form.addEventListener('input',check);
+form.addEventListener('submit',function(e){
+  e.preventDefault();check();if(!form.reportValidity())return;
+  var st=document.getElementById('esign-status'),btn=form.querySelector('button[type=submit]');
+  if(E._gotcha.value){return;}
+  var now=new Date();
+  E.signed_at.value=now.toISOString();
+  E.signed_at_local.value=now.toLocaleString('en-US',{dateStyle:'long',timeStyle:'long'});
+  try{E.time_zone.value=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(x){}
+  E.device.value=navigator.userAgent;
+  E.client_1_initials.value=E.client_1_initials.value.toUpperCase();E.client_2_initials.value=E.client_2_initials.value.toUpperCase();
+  var fail='Sorry, that didn’t send. Please try again, or email hello@chromaglow.studio.';
+  st.textContent='Signing…';btn.disabled=true;
+  sha256(contractText()).then(function(h){
+    E.agreement_text_sha256.value=h;
+    var f=new FormData(form);
+    var who=[f.get('client_1_name'),f.get('client_2_name')].filter(Boolean).join(' & ');
+    f.set('_subject','Signed agreement: '+who+' ('+f.get('wedding_date')+')');
+    return fetch(form.action,{method:'POST',body:f,headers:{'Accept':'application/json'}}).then(function(r){
+      if(r.ok){var d=document.getElementById('esign-done');
+        var p=(f.get('wedding_date')||'').split('-'),wd=p.length===3?new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{dateStyle:'long'}):'';
+        var vals={signers:who,signed_at_local:f.get('signed_at_local'),wedding_date:wd,package:f.get('package'),email:f.get('email'),hash_short:h.slice(0,16)};
+        d.querySelectorAll('[data-f]').forEach(function(x){x.textContent=vals[x.getAttribute('data-f')]||'';});
+        var body='Hi Andrew,\n\nWe confirm that we signed the ChromaGlow Studio Photography Agreement online.\n\nSigned by: '+who+'\nSigned on: '+f.get('signed_at_local')+'\nWedding date: '+wd+'\nPackage: '+f.get('package')+'\nAgreement version: 2026-12-16\nContract fingerprint (SHA-256): '+h+'\n\nThank you!';
+        var cc=f.get('client_2_email')?'&cc='+encodeURIComponent(f.get('client_2_email')):'';
+        document.getElementById('esign-mail').href='mailto:hello@chromaglow.studio?subject='+encodeURIComponent('We confirm our signed agreement: '+who)+cc+'&body='+encodeURIComponent(body);
+        document.getElementById('esign-box').hidden=true;d.hidden=false;d.focus();st.textContent='';}
+      else{return r.json().then(function(d){st.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):fail;},function(){st.textContent=fail;});}
+    });
+  }).catch(function(){st.textContent=fail;}).then(function(){btn.disabled=false;});
+});})();
 </script>
 </body></html>
