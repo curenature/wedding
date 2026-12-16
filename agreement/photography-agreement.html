@@ -156,7 +156,10 @@ a{text-decoration:none}
 .esign .sig-input{font:italic 1.9rem/1.2 var(--serif);padding:.5rem .75rem}
 .esign small{color:var(--muted);font-weight:400}
 .ver{font-size:.9rem;color:var(--muted)}
-@media screen{.blank:empty[data-ph]::after{content:attr(data-ph);color:var(--muted);font-style:italic;font-size:.85em;opacity:.8}}
+.contract .blank{border-bottom:0;min-width:0;font-weight:600}
+.blank:empty[data-ph]::after{content:attr(data-ph);color:var(--muted);font-style:italic;font-weight:400}
+.sigs.pending{display:none}
+.paper-link{font-size:.9rem;color:var(--muted);margin:.5rem 0 0}
 .sigline.typed{font:italic 1.9rem/2.5rem var(--serif);color:var(--ink);height:auto;min-height:2.5rem}
 .esign fieldset.signer{border:1px solid var(--line);border-radius:4px;padding:1rem 1.25rem 1.25rem;margin:0;display:grid;gap:1rem}
 .esign legend{font:1.4rem var(--serif);padding:0 .4rem}
@@ -178,6 +181,7 @@ a{text-decoration:none}
 <h1>Photography Agreement</h1>
 <p class="lead">The one contract for every ChromaGlow Studio booking: wedding collections, elopements and ceremony coverage. The rules are the same for everyone. The terms that depend on your package, such as the retainer, payment dates and delivery time, are in the <a href="#package-terms">package terms table</a> in Schedule A. Your personal copy, with your date and details filled in, is sent to you to sign. Last updated December 15, 2026.</p>
 <div class="toolbar noprint"><a class="btn" href="#sign-online">Sign online</a><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button><a class="btn ghost" href="../packages/">See packages</a></div>
+<p class="paper-link noprint">Prefer paper? <a href="photography-agreement-print">Print version</a></p>
 </section>
 <section id="s1"><h2>1. The parties</h2><p>This Photography Agreement (the “Agreement”) is between <strong>ChromaGlow Studio LLC</strong>, a Minnesota limited liability company (“Photographer”), and the person or people named in Schedule A (“Client”). If more than one person signs as Client, each is responsible for the whole Agreement.</p>
 <p>This Agreement covers the wedding, elopement or ceremony described in Schedule A (the “event”). The details of the event, including the package, date, locations, times, price and payment dates, are in <a href="#schedule">Schedule A</a> at the end of this Agreement. Schedule A is part of this Agreement. Where this Agreement says a term depends on the package, the <a href="#package-terms">package terms</a> in Schedule A apply.</p></section><section id="s2"><h2>2. What’s included</h2><p>For the fee in Schedule A, Photographer will provide:</p><ul><li>Photography coverage by Andrew Parfenov for the number of continuous hours in the selected package, at up to the number of locations it includes (see the package terms).</li><li>The planning help, images and extras listed for the selected package in the package terms, with all images delivered in an online gallery with a print release.</li><li>A second photographer, only if listed in Schedule A, at the price shown in the package terms.</li></ul>
@@ -238,30 +242,30 @@ a{text-decoration:none}
 </tbody></table></div>
 <h3 class="sched-h">Part 2: Booking details</h3>
 <dl class="sched">
-<dt>Client name(s)</dt><dd><span class="blank " data-k="names" data-ph="from the signing form"></span></dd>
-<dt>Client email and phone</dt><dd><span class="blank " data-k="contact" data-ph="from the signing form"></span></dd>
-<dt>Client mailing address</dt><dd><span class="blank " data-k="address" data-ph="from the signing form"></span></dd>
-<dt>Emergency contact (name and phone)</dt><dd><span class="blank " data-k="emergency" data-ph="from the signing form"></span></dd>
+<dt>Client name(s)</dt><dd><span class="blank " data-k="names" data-ph="filled in when you sign"></span></dd>
+<dt>Client email and phone</dt><dd><span class="blank " data-k="contact" data-ph="filled in when you sign"></span></dd>
+<dt>Client mailing address</dt><dd><span class="blank " data-k="address" data-ph="filled in when you sign"></span></dd>
+<dt>Emergency contact (name and phone)</dt><dd><span class="blank " data-k="emergency" data-ph="filled in when you sign"></span></dd>
 <dt>Event type</dt><dd><span class="blank " data-k="event_type" data-ph="set by your package"></span><br><small>Wedding collection · Elopement · Ceremony coverage</small></dd>
-<dt>Package</dt><dd><span class="blank " data-k="package" data-ph="from the signing form"></span><br><small>Collection 6, 8 or 10 · Elopement 2, 3 or 4 · Ceremony Coverage</small></dd>
-<dt>Event date</dt><dd><span class="blank " data-k="event_date" data-ph="from the signing form"></span></dd>
-<dt>Estimated number of guests</dt><dd><span class="blank " data-k="guests" data-ph="from your quote"></span></dd>
-<dt>Location(s) and addresses</dt><dd><span class="blank " data-k="locations" data-ph="from your quote"></span></dd>
-<dt>Coverage start and end time</dt><dd><span class="blank " data-k="coverage" data-ph="from your quote"></span></dd>
-<dt>Add-ons</dt><dd><span class="blank " data-k="addons" data-ph="none, or from your quote"></span><br><small>Second photographer, extra hours, travel beyond the Twin Cities, products</small></dd>
-<dt>Total fee</dt><dd>$<span class="blank short" data-k="total" data-ph="from your quote"></span> plus any applicable sales tax</dd>
-<dt>Retainer, due at signing</dt><dd><span class="blank short" data-k="retainer_pct" data-ph="30 or 50"></span>% = $<span class="blank short" data-k="retainer" data-ph="from your quote"></span><br><small>30% for wedding collections, 50% for elopements and ceremony coverage</small></dd>
-<dt>Balance</dt><dd>$<span class="blank short" data-k="balance" data-ph="from your quote"></span> due by <span class="blank " data-k="balance_due" data-ph="set by your wedding date"></span><br><small>30 days before a wedding, 14 days before an elopement or ceremony</small></dd>
+<dt>Package</dt><dd><span class="blank " data-k="package" data-ph="filled in when you sign"></span><br><small>Collection 6, 8 or 10 · Elopement 2, 3 or 4 · Ceremony Coverage</small></dd>
+<dt>Event date</dt><dd><span class="blank " data-k="event_date" data-ph="filled in when you sign"></span></dd>
+<dt>Estimated number of guests</dt><dd><span class="blank " data-k="guests" data-ph="as in your quote"></span></dd>
+<dt>Location(s) and addresses</dt><dd><span class="blank " data-k="locations" data-ph="as in your quote"></span></dd>
+<dt>Coverage start and end time</dt><dd><span class="blank " data-k="coverage" data-ph="as in your quote"></span></dd>
+<dt>Add-ons</dt><dd><span class="blank " data-k="addons" data-ph="as in your quote"></span><br><small>Second photographer, extra hours, travel beyond the Twin Cities, products</small></dd>
+<dt>Total fee</dt><dd><span class="blank short" data-k="total" data-ph="as in your quote"></span>, plus any applicable sales tax</dd>
+<dt>Retainer, due at signing</dt><dd><span class="blank short" data-k="retainer_line" data-ph="as in your quote"></span><br><small>30% for wedding collections, 50% for elopements and ceremony coverage</small></dd>
+<dt>Balance</dt><dd><span class="blank short" data-k="balance_line" data-ph="as in your quote"></span><br><small>30 days before a wedding, 14 days before an elopement or ceremony</small></dd>
 </dl></section>
 <section id="sign"><h2>Signatures</h2>
 <p>By signing, Client confirms they have read and agree to this Agreement, including the non-refundable retainer, the cancellation terms and the image-use terms.</p>
 <p class="ver">Agreement version 2026-12-16</p>
-<div class="sigs">
+<div class="sigs pending" id="sigs">
 <div><div class="sigline" data-k="sig1"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name1"></span></p><p>Date: <span class="blank " data-k="date1"></span></p></div>
-<div><div class="sigline" data-k="sig2"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name2"></span></p><p>Date: <span class="blank " data-k="date2"></span></p></div>
-<div><div class="sigline"></div><p><strong>ChromaGlow Studio LLC</strong></p><p>By: Andrew Parfenov, Owner</p><p>Date: <span class="blank "></span></p></div>
+<div id="sig2col"><div class="sigline" data-k="sig2"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name2"></span></p><p>Date: <span class="blank " data-k="date2"></span></p></div>
+<div><p><strong>ChromaGlow Studio LLC</strong></p><p>By: Andrew Parfenov, Owner</p><p>Countersigned by email when the booking is confirmed.</p></div>
 </div>
-<p class="noprint fine" id="sign-hint">Signing online? Use the <a href="#sign-online">form below</a>. Your names, the date and your typed signatures appear here when you sign. I countersign by replying to your confirmation email.</p></section>
+<p class="fine" id="sign-hint">Sign using the <a href="#sign-online">form below</a>. Your typed signatures, names and the signing date appear here once you sign. I countersign by replying to your confirmation email.</p></section>
 <section id="sign-online" class="esign"><h2>Sign online</h2>
 <div id="esign-box" class="noprint">
 <p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. If you’re booking as a couple, each of you types your own name and initials. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
@@ -373,7 +377,7 @@ function fill(){
   if(tot>0&&pct){ret=money(Math.round(tot*pct)/100);bal=money(Math.round(tot*(100-pct))/100);}
   if(E.wedding_date.value&&type){var p=E.wedding_date.value.split('-'),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
   var v={names:names,contact:contact,address:E.mailing_address.value.trim(),emergency:E.emergency_contact.value.trim(),event_type:type,package:pk,event_date:fmtDate(E.wedding_date.value),
-    guests:Q.guests,locations:Q.locations,coverage:Q.coverage,addons:Q.addons||(tot>0?'None':''),total:tot>0?money(tot):'',retainer_pct:pct?String(pct):'',retainer:ret,balance:bal,balance_due:due,
+    guests:Q.guests,locations:Q.locations,coverage:Q.coverage,addons:Q.addons||(tot>0?'None':''),total:tot>0?'$'+money(tot):'',retainer_line:ret?pct+'% = $'+ret:'',balance_line:bal?'$'+bal+(due?' due by '+due:''):'',
     privacy:E.privacy_option.checked?(E.client_1_initials.value.trim().toUpperCase()||'✓'):''};
   Object.keys(v).forEach(function(k){setK(k,v[k]);});
   E.total_fee.value=v.total;E.retainer.value=ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=due;
@@ -384,6 +388,8 @@ function fillSigs(when){
     if(!a[1].trim())return;var s=document.querySelector('main [data-k="sig'+a[0]+'"]');s.textContent=a[1].trim();s.classList.add('typed');
     setK('name'+a[0],a[2].trim());setK('date'+a[0],when);});
   var h=document.getElementById('sign-hint');if(h)h.hidden=true;
+  document.getElementById('sigs').classList.remove('pending');
+  if(!E.client_2_signature.value.trim())document.getElementById('sig2col').hidden=true;
 }
 form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
 function check(){
