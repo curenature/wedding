@@ -167,7 +167,7 @@ a{text-decoration:none}
 (function(){var f=document.getElementById('mk'),o=document.getElementById('out'),a=document.getElementById('open');
 function build(){var q=new URLSearchParams(),paper=f.querySelector('input[name=_mode]:checked').value==='paper';
 Array.prototype.forEach.call(f.elements,function(el){if(el.name&&el.name.charAt(0)!=='_'&&el.value.trim())q.set(el.name,el.value.trim());});
-var page=paper?'photography-agreement-print':'photography-agreement',qs=q.toString()?'?'+q.toString():'',hash=paper?'':'#sign-online';
+var page=paper?'photography-agreement-print':'photography-agreement',qs=q.toString()?'?'+q.toString():'',hash='';
 o.value='https://chromaglow.studio/agreement/'+page+qs+hash;a.href=page+qs+hash;document.getElementById('paper-tip').hidden=!paper;}
 f.addEventListener('input',build);f.addEventListener('change',build);build();
 document.getElementById('copy').addEventListener('click',function(){var m=document.getElementById('msg');
