@@ -330,7 +330,10 @@ a{text-decoration:none}
 <p>Contract fingerprint: <strong data-f="hash_short"></strong> · Your filled-in Schedule A and signatures are shown in the agreement above.</p>
 <p><strong>To finish, please send me the confirmation email from your own email address.</strong> The button below opens your email app with the message already written. Just press Send. This confirms it was really you who signed.</p>
 <p class="noprint" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn" id="esign-mail" href="mailto:hello@chromaglow.studio">Send my confirmation email</a><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>
-<p>If the button doesn’t open your email, write to hello@chromaglow.studio from <strong data-f="email"></strong> and say “We confirm we signed the Photography Agreement, version 2026-12-16.” I’ll reply within one business day with your booking details and the retainer invoice.</p>
+<p><strong>If the button doesn’t open your email:</strong> click <strong>Copy message</strong> below, then write a new email to hello@chromaglow.studio from <strong data-f="email"></strong>, paste the message and send it. It includes your contract fingerprint, which links your email to the exact agreement you signed.</p>
+<textarea id="esign-msg" class="noprint" readonly rows="9" style="width:100%;font:inherit;font-size:.9rem;margin-top:.5rem"></textarea>
+<p class="noprint" style="margin-top:.5rem"><button class="btn ghost" type="button" id="esign-copy">Copy message</button> <span id="esign-copied" role="status" style="color:var(--muted)"></span></p>
+<p>I’ll reply within one business day with your booking details and the retainer invoice.</p>
 </div>
 </section>
 <section class="noprint"><h2>Questions?</h2><p>Email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a> and I’ll be happy to walk you through any part of it. See the <a href="./">client agreement</a> page for a short summary.</p></section>
@@ -433,6 +436,7 @@ form.addEventListener('submit',function(e){
         d.querySelectorAll('[data-f]').forEach(function(x){x.textContent=vals[x.getAttribute('data-f')]||'';});
         var body='Hi Andrew,\n\nWe confirm that we signed the ChromaGlow Studio Photography Agreement online.\n\nSigned by: '+who+'\nSigned on: '+f.get('signed_at_local')+'\nWedding date: '+wd+'\nPackage: '+f.get('package')+'\nAgreement version: 2026-12-16\nContract fingerprint (SHA-256): '+h+'\n\nThank you!';
         var cc=f.get('client_2_email')?'&cc='+encodeURIComponent(f.get('client_2_email')):'';
+        document.getElementById('esign-msg').value='To: hello@chromaglow.studio\nSubject: We confirm our signed agreement: '+who+'\n\n'+body;
         document.getElementById('esign-mail').href='mailto:hello@chromaglow.studio?subject='+encodeURIComponent('We confirm our signed agreement: '+who)+cc+'&body='+encodeURIComponent(body);
         fillSigs(f.get('signed_at_local'));
         document.getElementById('esign-box').hidden=true;d.hidden=false;d.focus();st.textContent='';}
@@ -440,5 +444,9 @@ form.addEventListener('submit',function(e){
     });
   }).catch(function(){st.textContent=fail;}).then(function(){btn.disabled=false;});
 });})();
+</script>
+<script>
+(function(){var b=document.getElementById('esign-copy');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('esign-msg'),m=document.getElementById('esign-copied');
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){m.textContent='Copied. Paste it into your email.';},function(){t.select();try{document.execCommand('copy');m.textContent='Copied. Paste it into your email.';}catch(e){m.textContent='Select the text above and copy it.';}});});})();
 </script>
 </body></html>
