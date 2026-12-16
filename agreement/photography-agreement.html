@@ -156,6 +156,8 @@ a{text-decoration:none}
 .esign .sig-input{font:italic 1.9rem/1.2 var(--serif);padding:.5rem .75rem}
 .esign small{color:var(--muted);font-weight:400}
 .ver{font-size:.9rem;color:var(--muted)}
+@media screen{.blank:empty[data-ph]::after{content:attr(data-ph);color:var(--muted);font-style:italic;font-size:.85em;opacity:.8}}
+.sigline.typed{font:italic 1.9rem/2.5rem var(--serif);color:var(--ink);height:auto;min-height:2.5rem}
 .esign fieldset.signer{border:1px solid var(--line);border-radius:4px;padding:1rem 1.25rem 1.25rem;margin:0;display:grid;gap:1rem}
 .esign legend{font:1.4rem var(--serif);padding:0 .4rem}
 .esign .ini{max-width:8ch;text-transform:uppercase}
@@ -204,7 +206,7 @@ a{text-decoration:none}
 <li><strong>Print release.</strong> The license in item 2 above is Client’s print release. Client may show this section to any print lab that asks for permission from the photographer. Photographer is not responsible for the quality of prints made at other labs, but is happy to recommend one.</li>
 <li><strong>What isn’t included.</strong> Client may not sell or license the images, use them in advertising, enter them in contests, claim them as Client’s own work, or apply edits or filters that substantially change them and then share them as Photographer’s work. Vendors (such as venues, florists and planners) who want to use the images must ask Photographer.</li>
 </ol></section><section id="s11"><h2>11. Photographer’s use of images</h2><p>Client agrees that Photographer may use images from the event to show Photographer’s work, for example on Photographer’s website, social media, blog, portfolio, advertising, contests and in submissions to publications, and may share them with the event’s vendors for their own promotion. Photographer will never sell the images to a third party for their own advertising without Client’s written permission.</p>
-<p><strong>Privacy option:</strong> if Client prefers that no images be shared publicly, Client can initial here: <span class="blank short"></span> Photographer will then not post the images anywhere public, such as Photographer’s website, blog or social media, and will not share them with vendors. Photographer may still show them privately to future clients, for example on a laptop during a meeting.</p></section><section id="s12"><h2>12. Limits of responsibility</h2><ol>
+<p><strong>Privacy option:</strong> if Client prefers that no images be shared publicly, Client can initial here (or tick the privacy box when signing online): <span class="blank short" data-k="privacy" data-ph="not chosen"></span> Photographer will then not post the images anywhere public, such as Photographer’s website, blog or social media, and will not share them with vendors. Photographer may still show them privately to future clients, for example on a laptop during a meeting.</p></section><section id="s12"><h2>12. Limits of responsibility</h2><ol>
 <li>Photographer uses professional equipment and takes reasonable steps to protect images, including backup equipment and backup copies. Even so, equipment failure, memory card damage, theft or loss can happen. If images are lost or damaged for any reason, Photographer’s total responsibility is limited to a refund of the fees Client paid under this Agreement, in proportion to the part of the coverage that was lost, and never more than the total fee.</li>
 <li>Photographer is not responsible for indirect or consequential losses, such as the cost of re-staging an event or emotional distress, to the extent the law allows.</li>
 <li>Photographer is not responsible for photos that are missed or limited because of things outside Photographer’s control, such as the couple, family or wedding party running late, schedule changes, weather, lighting at the location, decorations, or rules of the venue or officiant.</li>
@@ -236,29 +238,30 @@ a{text-decoration:none}
 </tbody></table></div>
 <h3 class="sched-h">Part 2: Booking details</h3>
 <dl class="sched">
-<dt>Client name(s)</dt><dd><span class="blank "></span></dd>
-<dt>Client email and phone</dt><dd><span class="blank "></span></dd>
-<dt>Client mailing address</dt><dd><span class="blank "></span></dd>
-<dt>Emergency contact (name and phone)</dt><dd><span class="blank "></span></dd>
-<dt>Event type</dt><dd><span class="blank "></span><br><small>Wedding collection · Elopement · Ceremony coverage</small></dd>
-<dt>Package</dt><dd><span class="blank "></span><br><small>Collection 6, 8 or 10 · Elopement 2, 3 or 4 · Ceremony Coverage</small></dd>
-<dt>Event date</dt><dd><span class="blank "></span></dd>
-<dt>Estimated number of guests</dt><dd><span class="blank "></span></dd>
-<dt>Location(s) and addresses</dt><dd><span class="blank "></span></dd>
-<dt>Coverage start and end time</dt><dd><span class="blank "></span></dd>
-<dt>Add-ons</dt><dd><span class="blank "></span><br><small>Second photographer, extra hours, travel beyond the Twin Cities, products</small></dd>
-<dt>Total fee</dt><dd>$<span class="blank short"></span> plus any applicable sales tax</dd>
-<dt>Retainer, due at signing</dt><dd><span class="blank short"></span>% = $<span class="blank short"></span><br><small>30% for wedding collections, 50% for elopements and ceremony coverage</small></dd>
-<dt>Balance</dt><dd>$<span class="blank short"></span> due by <span class="blank "></span><br><small>30 days before a wedding, 14 days before an elopement or ceremony</small></dd>
+<dt>Client name(s)</dt><dd><span class="blank " data-k="names" data-ph="from the signing form"></span></dd>
+<dt>Client email and phone</dt><dd><span class="blank " data-k="contact" data-ph="from the signing form"></span></dd>
+<dt>Client mailing address</dt><dd><span class="blank " data-k="address" data-ph="from the signing form"></span></dd>
+<dt>Emergency contact (name and phone)</dt><dd><span class="blank " data-k="emergency" data-ph="from the signing form"></span></dd>
+<dt>Event type</dt><dd><span class="blank " data-k="event_type" data-ph="set by your package"></span><br><small>Wedding collection · Elopement · Ceremony coverage</small></dd>
+<dt>Package</dt><dd><span class="blank " data-k="package" data-ph="from the signing form"></span><br><small>Collection 6, 8 or 10 · Elopement 2, 3 or 4 · Ceremony Coverage</small></dd>
+<dt>Event date</dt><dd><span class="blank " data-k="event_date" data-ph="from the signing form"></span></dd>
+<dt>Estimated number of guests</dt><dd><span class="blank " data-k="guests" data-ph="from your quote"></span></dd>
+<dt>Location(s) and addresses</dt><dd><span class="blank " data-k="locations" data-ph="from your quote"></span></dd>
+<dt>Coverage start and end time</dt><dd><span class="blank " data-k="coverage" data-ph="from your quote"></span></dd>
+<dt>Add-ons</dt><dd><span class="blank " data-k="addons" data-ph="none, or from your quote"></span><br><small>Second photographer, extra hours, travel beyond the Twin Cities, products</small></dd>
+<dt>Total fee</dt><dd>$<span class="blank short" data-k="total" data-ph="from your quote"></span> plus any applicable sales tax</dd>
+<dt>Retainer, due at signing</dt><dd><span class="blank short" data-k="retainer_pct" data-ph="30 or 50"></span>% = $<span class="blank short" data-k="retainer" data-ph="from your quote"></span><br><small>30% for wedding collections, 50% for elopements and ceremony coverage</small></dd>
+<dt>Balance</dt><dd>$<span class="blank short" data-k="balance" data-ph="from your quote"></span> due by <span class="blank " data-k="balance_due" data-ph="set by your wedding date"></span><br><small>30 days before a wedding, 14 days before an elopement or ceremony</small></dd>
 </dl></section>
 <section id="sign"><h2>Signatures</h2>
 <p>By signing, Client confirms they have read and agree to this Agreement, including the non-refundable retainer, the cancellation terms and the image-use terms.</p>
 <p class="ver">Agreement version 2026-12-16</p>
 <div class="sigs">
-<div><div class="sigline"></div><p><strong>Client</strong></p><p>Name: <span class="blank "></span></p><p>Date: <span class="blank "></span></p></div>
-<div><div class="sigline"></div><p><strong>Client</strong></p><p>Name: <span class="blank "></span></p><p>Date: <span class="blank "></span></p></div>
+<div><div class="sigline" data-k="sig1"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name1"></span></p><p>Date: <span class="blank " data-k="date1"></span></p></div>
+<div><div class="sigline" data-k="sig2"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name2"></span></p><p>Date: <span class="blank " data-k="date2"></span></p></div>
 <div><div class="sigline"></div><p><strong>ChromaGlow Studio LLC</strong></p><p>By: Andrew Parfenov, Owner</p><p>Date: <span class="blank "></span></p></div>
-</div></section>
+</div>
+<p class="noprint fine" id="sign-hint">Signing online? Use the <a href="#sign-online">form below</a>. Your names, the date and your typed signatures appear here when you sign. I countersign by replying to your confirmation email.</p></section>
 <section id="sign-online" class="esign"><h2>Sign online</h2>
 <div id="esign-box" class="noprint">
 <p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. If you’re booking as a couple, each of you types your own name and initials. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
@@ -268,6 +271,14 @@ a{text-decoration:none}
   <input type="hidden" name="agreement_version" value="2026-12-16">
   <input type="hidden" name="agreement_url" value="https://chromaglow.studio/agreement/photography-agreement">
   <input type="hidden" name="agreement_text_sha256" value="">
+  <input type="hidden" name="total_fee" value="">
+  <input type="hidden" name="retainer" value="">
+  <input type="hidden" name="balance" value="">
+  <input type="hidden" name="balance_due" value="">
+  <input type="hidden" name="guests" value="">
+  <input type="hidden" name="locations" value="">
+  <input type="hidden" name="coverage" value="">
+  <input type="hidden" name="addons" value="">
   <input type="hidden" name="signed_at" value="">
   <input type="hidden" name="signed_at_local" value="">
   <input type="hidden" name="time_zone" value="">
@@ -284,9 +295,10 @@ a{text-decoration:none}
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
     </div>
     <div class="row">
-      <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
-      <span></span>
+      <label>Phone<input type="tel" name="phone" required autocomplete="tel"></label>
+      <label>Emergency contact (name and phone)<input name="emergency_contact" autocomplete="off"></label>
     </div>
+    <label>Mailing address<input name="mailing_address" required autocomplete="street-address"></label>
     <label>Initials: I understand the retainer is non-refundable and the cancellation terms (sections 3 and 7)<input class="ini" name="client_1_initials" required maxlength="4" autocomplete="off"></label>
     <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_1_signature" required autocomplete="off" placeholder="Your full name"></label>
   </fieldset>
@@ -310,7 +322,7 @@ a{text-decoration:none}
 <h3>Signed. One last step</h3>
 <p>Signed by <strong data-f="signers"></strong> on <strong data-f="signed_at_local"></strong>.</p>
 <p>Wedding date: <strong data-f="wedding_date"></strong> · Package: <strong data-f="package"></strong> · Agreement version 2026-12-16</p>
-<p>Contract fingerprint: <strong data-f="hash_short"></strong></p>
+<p>Contract fingerprint: <strong data-f="hash_short"></strong> · Your filled-in Schedule A and signatures are shown in the agreement above.</p>
 <p><strong>To finish, please send me the confirmation email from your own email address.</strong> The button below opens your email app with the message already written. Just press Send. This confirms it was really you who signed.</p>
 <p class="noprint" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn" id="esign-mail" href="mailto:hello@chromaglow.studio">Send my confirmation email</a><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>
 <p>If the button doesn’t open your email, write to hello@chromaglow.studio from <strong data-f="email"></strong> and say “We confirm we signed the Photography Agreement, version 2026-12-16.” I’ll reply within one business day with your booking details and the retainer invoice.</p>
@@ -338,14 +350,42 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='ligh
 (function(){var form=document.getElementById('esign');if(!form)return;
 var q=new URLSearchParams(location.search);
 function pre(n,v){var el=form.elements[n];if(el&&v)el.value=v;}
-pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));
+pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));pre('phone',q.get('phone'));
 var pk=q.get('package');if(pk){var sel=form.elements['package'];for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.toLowerCase().indexOf(pk.toLowerCase())===0){sel.selectedIndex=i;break;}}}
 function norm(v){return (v||'').trim().replace(/\s+/g,' ').toLowerCase();}
 // The contract text: sections 1 to 15, Schedule A and the signature section, with spacing normalized.
-function contractText(){var out=[];document.querySelectorAll('main > section[id]').forEach(function(sec){if(sec.id!=='sign-online')out.push(sec.textContent);});return out.join('\n').replace(/\s+/g,' ').trim();}
+var BASE_TEXT;function contractText(){if(BASE_TEXT)return BASE_TEXT;var out=[];document.querySelectorAll('main > section[id]').forEach(function(sec){if(sec.id!=='sign-online')out.push(sec.textContent);});return BASE_TEXT=out.join('\n').replace(/\s+/g,' ').trim();}
+contractText();
 function sha256(t){if(!(window.crypto&&crypto.subtle))return Promise.resolve('unavailable');
   return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});}
 var E=form.elements;
+// Fill Schedule A, section 11 and the signature block from the link and the form.
+var Q={};['total','guests','locations','coverage','addons'].forEach(function(k){Q[k]=(q.get(k)||'').trim();});
+function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});}
+function fmtDate(v){var p=(v||'').split('-');return p.length===3?new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{dateStyle:'long'}):'';}
+function setK(k,v){document.querySelectorAll('main [data-k="'+k+'"]').forEach(function(x){x.textContent=v||'';});}
+function fill(){
+  var pk=E['package'].value,type=/^Collection/.test(pk)?'Wedding collection':/^Elopement/.test(pk)?'Elopement':/^Ceremony/.test(pk)?'Ceremony coverage':'';
+  var pct=type==='Wedding collection'?30:type?50:0,days=type==='Wedding collection'?30:14;
+  var names=[E.client_1_name.value.trim(),E.client_2_name.value.trim()].filter(Boolean).join(' & ');
+  var contact=[E.email.value.trim(),E.client_2_email.value.trim(),E.phone.value.trim()].filter(Boolean).join(' · ');
+  var tot=parseFloat(Q.total.replace(/[$,\s]/g,'')),ret='',bal='',due='';
+  if(tot>0&&pct){ret=money(Math.round(tot*pct)/100);bal=money(Math.round(tot*(100-pct))/100);}
+  if(E.wedding_date.value&&type){var p=E.wedding_date.value.split('-'),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
+  var v={names:names,contact:contact,address:E.mailing_address.value.trim(),emergency:E.emergency_contact.value.trim(),event_type:type,package:pk,event_date:fmtDate(E.wedding_date.value),
+    guests:Q.guests,locations:Q.locations,coverage:Q.coverage,addons:Q.addons||(tot>0?'None':''),total:tot>0?money(tot):'',retainer_pct:pct?String(pct):'',retainer:ret,balance:bal,balance_due:due,
+    privacy:E.privacy_option.checked?(E.client_1_initials.value.trim().toUpperCase()||'✓'):''};
+  Object.keys(v).forEach(function(k){setK(k,v[k]);});
+  E.total_fee.value=v.total;E.retainer.value=ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=due;
+  E.guests.value=Q.guests;E.locations.value=Q.locations;E.coverage.value=Q.coverage;E.addons.value=v.addons;
+}
+function fillSigs(when){
+  [[1,E.client_1_signature.value,E.client_1_name.value],[2,E.client_2_signature.value,E.client_2_name.value]].forEach(function(a){
+    if(!a[1].trim())return;var s=document.querySelector('main [data-k="sig'+a[0]+'"]');s.textContent=a[1].trim();s.classList.add('typed');
+    setK('name'+a[0],a[2].trim());setK('date'+a[0],when);});
+  var h=document.getElementById('sign-hint');if(h)h.hidden=true;
+}
+form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
 function check(){
   E.client_1_signature.setCustomValidity(norm(E.client_1_signature.value)&&norm(E.client_1_signature.value)!==norm(E.client_1_name.value)?'Please type your name exactly as you wrote it above.':'');
   var two=!!norm(E.client_2_name.value)||!!norm(E.client_2_signature.value)||!!norm(E.client_2_initials.value);
@@ -378,6 +418,7 @@ form.addEventListener('submit',function(e){
         var body='Hi Andrew,\n\nWe confirm that we signed the ChromaGlow Studio Photography Agreement online.\n\nSigned by: '+who+'\nSigned on: '+f.get('signed_at_local')+'\nWedding date: '+wd+'\nPackage: '+f.get('package')+'\nAgreement version: 2026-12-16\nContract fingerprint (SHA-256): '+h+'\n\nThank you!';
         var cc=f.get('client_2_email')?'&cc='+encodeURIComponent(f.get('client_2_email')):'';
         document.getElementById('esign-mail').href='mailto:hello@chromaglow.studio?subject='+encodeURIComponent('We confirm our signed agreement: '+who)+cc+'&body='+encodeURIComponent(body);
+        fillSigs(f.get('signed_at_local'));
         document.getElementById('esign-box').hidden=true;d.hidden=false;d.focus();st.textContent='';}
       else{return r.json().then(function(d){st.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):fail;},function(){st.textContent=fail;});}
     });
