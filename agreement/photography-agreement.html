@@ -153,6 +153,10 @@ a{text-decoration:none}
 .esign{max-width:640px}
 .esign form{max-width:none}
 .esign [hidden]{display:none!important}
+.esign .req{display:none;color:#b4544a;font-weight:600}
+.esign label:has(:required) .req{display:inline}
+.esign .reqnote{font-size:.9rem;color:var(--muted);margin:0}
+.esign .blocked{background:var(--surface);border-left:3px solid #b4544a;padding:1rem 1.25rem;border-radius:4px;margin:0}
 .esign .prefilled{color:var(--muted);margin:0}
 .esign .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;color:var(--muted)}
 .esign .check input{width:1.2rem;height:1.2rem;margin:.2rem 0 0;padding:0;flex:none;accent-color:var(--sage)}
@@ -274,6 +278,8 @@ a{text-decoration:none}
 <div id="esign-box" class="noprint">
 <p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. If you’re booking as a couple, each of you types your own name and initials. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
 <form id="esign" action="https://formspree.io/f/mbgydawq" method="POST">
+  <p class="blocked" id="no-price" hidden><strong>This agreement can’t be signed yet because the price is missing.</strong> Please ask me for your personal agreement link at <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
+  <p class="reqnote"><span style="color:#b4544a;font-weight:600">*</span> Required</p>
   <input type="hidden" name="_subject" value="Signed photography agreement">
   <input type="hidden" name="form_type" value="Signed photography agreement">
   <input type="hidden" name="agreement_version" value="2026-12-16">
@@ -383,6 +389,8 @@ contractText();
 function sha256(t){if(!(window.crypto&&crypto.subtle))return Promise.resolve('unavailable');
   return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});}
 var E=form.elements;
+form.querySelectorAll('label').forEach(function(l){var c=l.querySelector('input,select');if(!c||c.type==='hidden')return;var r=document.createElement('span');r.className='req';r.setAttribute('aria-hidden','true');r.textContent=' *';
+  if(c.type==='checkbox'){var sp=l.querySelector('span:not(.req)');(sp||l).appendChild(r);}else{var w=document.createElement('span');while(l.firstChild&&l.firstChild!==c)w.appendChild(l.firstChild);w.appendChild(r);l.insertBefore(w,c);}});
 // Fill Schedule A, section 11 and the signature block from the link and the form.
 var Q={};['total','guests','locations','coverage','addons'].forEach(function(k){Q[k]=(q.get(k)||'').trim();});
 function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});}
@@ -413,6 +421,8 @@ function fillSigs(when,iso,tz,fp){
   if(!E.client_2_signature.value.trim())document.getElementById('sig2col').hidden=true;
 }
 form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
+var TOTAL_OK=parseFloat((Q.total||'').replace(/[$,\s]/g,''))>0;
+if(!TOTAL_OK&&!q.get('signed')){document.getElementById('no-price').hidden=false;var sb=form.querySelector('button[type=submit]');sb.disabled=true;sb.style.opacity='.4';sb.style.cursor='not-allowed';}
 // Signed copy view: the link in the "Signed agreement" email shows the agreement exactly as signed.
 if(q.get('signed')&&q.get('sig1')){
   E.client_1_initials.value=q.get('ini1')||'';E.client_2_initials.value=q.get('ini2')||'';
@@ -433,7 +443,7 @@ function check(){
 }
 form.addEventListener('input',check);
 form.addEventListener('submit',function(e){
-  e.preventDefault();check();if(!form.reportValidity())return;
+  e.preventDefault();if(!TOTAL_OK){document.getElementById('no-price').scrollIntoView({block:'center'});return;}check();if(!form.reportValidity())return;
   var st=document.getElementById('esign-status'),btn=form.querySelector('button[type=submit]');
   if(E._gotcha.value){return;}
   var now=new Date();
