@@ -340,6 +340,7 @@ a{text-decoration:none}
   <p style="margin:.5rem 0 0">Your signed agreement is sent to me through <strong>Formspree</strong>, a secure form service (HTTPS) that this website uses to deliver forms to my email. It sends your details from Schedule A, your initials and typed signatures, your choices above, the date and time, your time zone and browser, and a “fingerprint” of the exact contract text.</p>
   <p style="margin:.5rem 0 0">This gives us both a dated record of what was signed, so the agreement can’t be changed later without it showing. I use it only for your booking. Nothing is used for marketing or sold. See my <a href="../privacy">privacy policy</a>.</p></details>
   <button class="btn" type="submit">Sign the agreement</button>
+  <p id="esign-missing" aria-live="polite" style="margin:0;color:#b4544a;font-size:.9rem"></p>
   <p id="esign-status" role="status" style="margin:0;color:var(--muted)"></p>
 </form>
 </div>
@@ -476,6 +477,16 @@ function check(){
   E.client_2_signature.setCustomValidity(two&&norm(E.client_2_signature.value)&&norm(E.client_2_signature.value)!==norm(E.client_2_name.value)?'Please type your name exactly as you wrote it above.':'');
 }
 form.addEventListener('input',check);document.getElementById('schedule').addEventListener('input',check);
+// Keep the Sign button disabled until every required field is filled in, and say what's missing.
+var NAMES={client_1_name:'Partner 1 name',email:'Partner 1 email',client_2_name:'Partner 2 name',client_2_email:'Partner 2 email',phone:'Phone',mailing_address:'Mailing address',emergency_contact:'Emergency contact',
+  wedding_date:'Wedding date','package':'Package',client_1_initials:'Partner 1 initials',client_1_signature:'Partner 1 signature',client_2_initials:'Partner 2 initials',client_2_signature:'Partner 2 signature',
+  esign_consent:'e-signature consent checkbox',agreed:'“I have read and agree” checkbox'};
+function updateBtn(){if(!LINK_OK)return;check();var miss=[];
+  Array.prototype.forEach.call(form.elements,function(el){if(!el.name||el.type==='hidden'||el.name==='_gotcha'||!el.willValidate)return;if(!el.checkValidity()){var n=NAMES[el.name]||el.name;if(el.value&&el.validity.customError)n+=' (must match the name exactly)';else if(el.value&&el.validity.typeMismatch)n+=' (check the format)';miss.push(n);}});
+  var b=form.querySelector('button[type=submit]');b.disabled=miss.length>0;b.style.opacity=miss.length?'.45':'';b.style.cursor=miss.length?'not-allowed':'';
+  document.getElementById('esign-missing').textContent=miss.length?'To sign, please fill in: '+miss.join(', ')+'.':'';}
+['input','change'].forEach(function(ev){form.addEventListener(ev,updateBtn);document.getElementById('schedule').addEventListener(ev,updateBtn);});
+updateBtn();
 form.addEventListener('submit',function(e){
   e.preventDefault();if(!LINK_OK){return;}if(Date.now()-LOADED_AT<20000){document.getElementById('esign-status').textContent='Please take a moment to read the agreement before signing.';return;}if(!TOTAL_OK){document.getElementById('no-price').scrollIntoView({block:'center'});return;}check();if(!form.reportValidity())return;
   var st=document.getElementById('esign-status'),btn=form.querySelector('button[type=submit]');
