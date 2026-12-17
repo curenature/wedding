@@ -137,6 +137,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 .cards .pkg p{margin:0;color:var(--muted)}
 @media (max-width:760px){.sched,.sigs,.cards{grid-template-columns:1fr}.sched dd{margin-bottom:.6rem}}
 @media print{
+#sign-online,#signed-banner .noprint,#sign-hint{display:none!important}
 :root,:root[data-theme]{--bg:#fff;--surface:#f3f3f3;--ink:#000;--muted:#222;--line:#bbb;color-scheme:light}
 header,.hdr-cta,footer,.toolbar,.crumb,.sticky,.noprint{display:none!important}
 body{font-size:11pt;line-height:1.45;padding:0}
@@ -178,6 +179,7 @@ a{text-decoration:none}
 <nav id="mainnav" aria-label="Main"><a href="../#work">Work</a><a href="../#venues">Venues</a><a href="../reviews/">Reviews</a><a href="../packages/">Packages</a><a href="../about/">About</a><a class="navcta" href="../#inquire">Check Your Date</a></nav></header>
 <div class="hdr-cta"><a class="btn" href="../#inquire">Check Your Date</a></div>
 <main class="page contract" id="top">
+<div id="signed-banner" class="note" hidden><strong style="color:var(--ink)">Signed copy</strong> of the Photography Agreement, signed online on <span data-k="rec_when"></span>. <span id="fp-check"></span><p class="noprint" style="margin:.75rem 0 0"><button class="btn" type="button" onclick="window.print()">Print or save as PDF</button></p></div>
 <p class="crumb"><a href="../">Home</a> / <a href="./">Client agreement</a> / Photography Agreement</p>
 <section style="border:0;padding-top:1.5rem">
 <h1>Photography Agreement</h1>
@@ -264,7 +266,8 @@ a{text-decoration:none}
 <div class="sigs pending" id="sigs">
 <div><div class="sigline" data-k="sig1"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name1"></span></p><p>Date: <span class="blank " data-k="date1"></span></p></div>
 <div id="sig2col"><div class="sigline" data-k="sig2"></div><p><strong>Client</strong></p><p>Name: <span class="blank " data-k="name2"></span></p><p>Date: <span class="blank " data-k="date2"></span></p></div>
-<div><p><strong>ChromaGlow Studio LLC</strong></p><p>By: Andrew Parfenov, Owner</p><p>Countersigned by email when the booking is confirmed.</p></div>
+<div><div class="sigline typed">Andrew Parfenov</div><p><strong>ChromaGlow Studio LLC</strong></p><p>By: Andrew Parfenov, Owner</p><p>Date: <span class="blank " data-k="date_ph"></span></p></div>
+<div class="sigrec" style="grid-column:1/-1;font-size:.9rem;color:var(--muted)"><p><strong>Electronic signature record</strong></p><p>Signed online at chromaglow.studio on <span data-k="rec_when"></span> (time zone: <span data-k="rec_tz"></span>). Client email: <span data-k="rec_email"></span>. Agreement version 2026-12-16. Contract fingerprint (SHA-256): <span data-k="rec_fp" style="word-break:break-all"></span>. Photographer’s typed signature was applied by ChromaGlow Studio LLC when it issued this agreement.</p></div>
 </div>
 <p class="fine" id="sign-hint">Sign using the <a href="#sign-online">form below</a>. Your typed signatures, names and the signing date appear here once you sign. I countersign by replying to your confirmation email.</p></section>
 <section id="sign-online" class="esign"><h2>Sign online</h2>
@@ -284,6 +287,7 @@ a{text-decoration:none}
   <input type="hidden" name="locations" value="">
   <input type="hidden" name="coverage" value="">
   <input type="hidden" name="addons" value="">
+  <input type="hidden" name="signed_copy_link" value="">
   <input type="hidden" name="signed_at" value="">
   <input type="hidden" name="signed_at_local" value="">
   <input type="hidden" name="time_zone" value="">
@@ -396,7 +400,8 @@ function fill(){
   E.total_fee.value=v.total;E.retainer.value=ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=due;
   E.guests.value=Q.guests;E.locations.value=Q.locations;E.coverage.value=Q.coverage;E.addons.value=v.addons;
 }
-function fillSigs(when){
+function fillSigs(when,iso,tz,fp){
+  setK('date_ph',when);setK('rec_when',when);setK('rec_tz',tz||'');setK('rec_email',[E.email.value,E.client_2_email.value].filter(Boolean).join(', '));setK('rec_fp',fp||'');
   [[1,E.client_1_signature.value,E.client_1_name.value],[2,E.client_2_signature.value,E.client_2_name.value]].forEach(function(a){
     if(!a[1].trim())return;var s=document.querySelector('main [data-k="sig'+a[0]+'"]');s.textContent=a[1].trim();s.classList.add('typed');
     setK('name'+a[0],a[2].trim());setK('date'+a[0],when);});
@@ -405,6 +410,18 @@ function fillSigs(when){
   if(!E.client_2_signature.value.trim())document.getElementById('sig2col').hidden=true;
 }
 form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
+// Signed copy view: the link in the "Signed agreement" email shows the agreement exactly as signed.
+if(q.get('signed')&&q.get('sig1')){
+  E.client_1_initials.value=q.get('ini1')||'';E.client_2_initials.value=q.get('ini2')||'';
+  E.client_1_signature.value=q.get('sig1')||'';E.client_2_signature.value=q.get('sig2')||'';
+  E.privacy_option.checked=q.get('privacy')==='1';pre('phone',q.get('phone'));
+  fill();
+  var tz=q.get('tz')||undefined,when;try{when=new Date(q.get('signed')).toLocaleString('en-US',{dateStyle:'long',timeStyle:'long',timeZone:tz});}catch(x){when=q.get('signed');}
+  fillSigs(when,q.get('signed'),q.get('tz'),q.get('fp'));
+  document.getElementById('sign-online').hidden=true;document.getElementById('signed-banner').hidden=false;
+  document.querySelectorAll('.toolbar').forEach(function(t){t.style.display='none';});
+  sha256(contractText()).then(function(h){document.getElementById('fp-check').textContent=h===q.get('fp')?'The contract text matches the fingerprint recorded at signing.':'Warning: the contract text on this page no longer matches the fingerprint recorded at signing ('+(q.get('fp')||'').slice(0,16)+'…). Use the PDF saved at signing, or the version in your website history.';});
+}
 function check(){
   E.client_1_signature.setCustomValidity(norm(E.client_1_signature.value)&&norm(E.client_1_signature.value)!==norm(E.client_1_name.value)?'Please type your name exactly as you wrote it above.':'');
   var two=!!norm(E.client_2_name.value)||!!norm(E.client_2_signature.value)||!!norm(E.client_2_initials.value);
@@ -426,6 +443,12 @@ form.addEventListener('submit',function(e){
   st.textContent='Signing…';btn.disabled=true;
   sha256(contractText()).then(function(h){
     E.agreement_text_sha256.value=h;
+    var L=new URLSearchParams();
+    [['names','client_1_name'],['partner','client_2_name'],['email','email'],['partner_email','client_2_email'],['phone','phone'],['address','mailing_address'],['emergency','emergency_contact'],['date','wedding_date'],['package','package'],
+     ['ini1','client_1_initials'],['ini2','client_2_initials'],['sig1','client_1_signature'],['sig2','client_2_signature'],['signed','signed_at'],['tz','time_zone']].forEach(function(a){var v=(E[a[1]].value||'').trim();if(v)L.set(a[0],v);});
+    ['total','guests','locations','coverage','addons'].forEach(function(k){if(Q[k])L.set(k,Q[k]);});
+    if(E.privacy_option.checked)L.set('privacy','1');L.set('fp',h);
+    E.signed_copy_link.value='https://chromaglow.studio/agreement/photography-agreement?'+L.toString();
     var f=new FormData(form);
     var who=[f.get('client_1_name'),f.get('client_2_name')].filter(Boolean).join(' & ');
     f.set('_subject','Signed agreement: '+who+' ('+f.get('wedding_date')+')');
@@ -438,7 +461,7 @@ form.addEventListener('submit',function(e){
         var cc=f.get('client_2_email')?'&cc='+encodeURIComponent(f.get('client_2_email')):'';
         document.getElementById('esign-msg').value='To: hello@chromaglow.studio\nSubject: We confirm our signed agreement: '+who+'\n\n'+body;
         document.getElementById('esign-mail').href='mailto:hello@chromaglow.studio?subject='+encodeURIComponent('We confirm our signed agreement: '+who)+cc+'&body='+encodeURIComponent(body);
-        fillSigs(f.get('signed_at_local'));
+        fillSigs(f.get('signed_at_local'),f.get('signed_at'),f.get('time_zone'),h);
         document.getElementById('esign-box').hidden=true;d.hidden=false;d.focus();st.textContent='';}
       else{return r.json().then(function(d){st.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):fail;},function(){st.textContent=fail;});}
     });
