@@ -291,10 +291,12 @@ var CONFIG = {
   // Format: "YYYY-MM-DD HH:MM-HH:MM", for example "2027-01-06 14:00-15:00".
   busy: [],
 
-  // Google Calendar sync: paste your Web app URL (ends in /exec) between the quotes.
-  // Then busy times come from your calendar and new bookings are added to it.
-  // Leave it empty to use only the lists above.
-  calendarUrl: "",
+  // Google sync: paste your Google script's Web app URL (ends in /exec) between the quotes.
+  // Then busy times come from your Google Calendar, and each booking is added to your calendar,
+  // added as a row in your "ChromaGlow bookings" Google Sheet, and emailed to you.
+  // Bookings then skip Formspree (it's only used as a backup if Google can't be reached).
+  // Leave it empty to use only the lists above and Formspree email.
+  googleScriptUrl: "",
 
   collections: ["Not sure yet","Collection 6: 6 hours, $3,800","Collection 8: 8 hours, $4,200 (most popular)","Collection 10: 10 hours, $4,800","Elopement 2: 2 hours, $1,600","Elopement 3: 3 hours, $2,200","Elopement 4: 4 hours, $2,800","Ceremony Coverage: 2 hours, $1,400"],
   sessionSpots: ["Boom Island Park, Minneapolis","St. Anthony Main, Minneapolis","Minnehaha Falls, Minneapolis","University of Minnesota campus","Cathedral Hill, St. Paul","Somewhere else (tell me below)","Not sure yet, help us pick"],
@@ -368,11 +370,11 @@ function sunset(y,m,d){
 var busy=CONFIG.busy.map(function(s){var m=s.match(/^(\d{4})-(\d\d)-(\d\d) (\d\d?):(\d\d)-(\d\d?):(\d\d)$/);if(!m)return null;
   return [zoned(+m[1],+m[2],+m[3],+m[4],+m[5],CONFIG.studioTz),zoned(+m[1],+m[2],+m[3],+m[6],+m[7],CONFIG.studioTz)]}).filter(Boolean);
 
-var calReady=!CONFIG.calendarUrl;
+var calReady=!CONFIG.googleScriptUrl;
 function loadCal(){
-  if(!CONFIG.calendarUrl)return;
+  if(!CONFIG.googleScriptUrl)return;
   var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort()},8000);
-  fetch(CONFIG.calendarUrl+"?action=busy&_="+Date.now(),ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
+  fetch(CONFIG.googleScriptUrl+"?action=busy&_="+Date.now(),ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.busy)busy=busy.filter(function(b){return !b.g}).concat(j.busy.map(function(b){var x=[+b[0],+b[1]];x.g=1;return x}));
   }).catch(function(){}).then(function(){calReady=true;if(state.type&&!$("s-time").hidden){renderCal();if(state.date)renderSlots()}});
 }
@@ -534,14 +536,15 @@ $("book").addEventListener("submit",function(e){
     var body=[];f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)body.push(k.replace(/_/g," ")+": "+v)});
     st.innerHTML='Something went wrong. Please try again, or <a href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent(f.get("_subject"))+'&body='+encodeURIComponent(body.join("\n"))+'">email me this request</a>.'}
   function send(){fetch(CONFIG.endpoint,{method:"POST",body:f,headers:{"Accept":"application/json"}}).then(function(r){r.ok?done():fail()}).catch(fail)}
-  if(!CONFIG.calendarUrl){send();return}
+  if(!CONFIG.googleScriptUrl){send();return}
   var details=[];f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)details.push(k.replace(/_/g," ")+": "+v)});
-  var cp=new URLSearchParams();cp.set("action","book");cp.set("start",state.start);cp.set("end",end);
+  var cp=new URLSearchParams();f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)cp.set(k,v)});cp.set("subject",f.get("_subject"));cp.set("action","book");cp.set("start",state.start);cp.set("end",end);
   cp.set("title",t.name+": "+f.get("names"));cp.set("where",where());cp.set("details","Booked at chromaglow.studio/book\n\n"+details.join("\n"));
-  fetch(CONFIG.calendarUrl,{method:"POST",body:cp}).then(function(r){return r.json()}).then(function(j){
+  fetch(CONFIG.googleScriptUrl,{method:"POST",body:cp}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.taken){btn.disabled=false;st.textContent="";state.start=null;state.notice="Sorry, someone just booked that time. Please pick another.";calReady=false;show("s-time");renderCal();loadCal();$("times").hidden=false;return}
-    f.set("google_calendar",j&&j.ok?"Added to your calendar":"Not added, please add it yourself ("+((j&&j.error)||"no answer")+")");send();
-  }).catch(function(){f.set("google_calendar","Not added, please add it yourself (calendar not reachable)");send()});
+    if(j&&j.ok){done();return}
+    f.set("google_sync","Not saved to your calendar or sheet, please add it yourself ("+((j&&j.error)||"no answer")+")");send();
+  }).catch(function(){f.set("google_sync","Not saved to your calendar or sheet, please add it yourself (Google not reachable)");send()});
 });
 
 /* step 4 */

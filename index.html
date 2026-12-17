@@ -296,20 +296,34 @@ t.addEventListener('scroll',upd,{passive:true});t.addEventListener('keydown',fun
 window.addEventListener('resize',upd);upd()})();
 </script>
 <script>
-// Inquiries go to Formspree (the form's action). With JavaScript on, the form sends in the background
-// and shows a thank-you here; without it, the browser posts to Formspree's own thank-you page.
+// Google sync: paste your Google script's Web app URL (ends in /exec) between the quotes.
+// Then each inquiry is added to the "Inquiries" tab of your Google Sheet and emailed to you,
+// and Formspree is only used as a backup if Google can't be reached. Leave it empty to use Formspree.
+var GOOGLE_SCRIPT_URL = "";
+// Inquiries go to Formspree (the form's action) unless the Google script is set above. With JavaScript on,
+// the form sends in the background and shows a thank-you here; without it, the browser posts to Formspree.
+var INQ_STARTED=0;document.getElementById('inquiry').addEventListener('focusin',function(){if(!INQ_STARTED)INQ_STARTED=Date.now();});
 document.getElementById('inquiry').addEventListener('submit',function(e){
   e.preventDefault();
   var form=e.target,f=new FormData(form),st=document.getElementById('status'),btn=form.querySelector('button[type=submit]');
   if(f.get('_gotcha')){return;}
+  if(!INQ_STARTED||Date.now()-INQ_STARTED<3000){st.textContent='Please check your details, then press Check my date again.';INQ_STARTED=INQ_STARTED||Date.now();return;}
   if(f.get('names')){f.set('_subject','Wedding inquiry from '+f.get('names'));}
   var fail='Sorry, that didn’t send. Please try again, or email hello@chromaglow.studio.';
   st.textContent='Sending…';btn.disabled=true;
-  fetch(form.action,{method:'POST',body:f,headers:{'Accept':'application/json'}}).then(function(r){
-    if(r.ok){form.reset();st.textContent='';var d=document.getElementById('thanks');
-      if(d&&d.showModal){d.showModal();}else{st.textContent='Thank you! Your inquiry is in. I’ll reply personally within one business day.';}}
-    else{return r.json().then(function(d){st.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):fail;},function(){st.textContent=fail;});}
-  }).catch(function(){st.textContent=fail;}).then(function(){btn.disabled=false;});
+  function thanks(){form.reset();INQ_STARTED=0;st.textContent='';var d=document.getElementById('thanks');
+    if(d&&d.showModal){d.showModal();}else{st.textContent='Thank you! Your inquiry is in. I’ll reply personally within one business day.';}}
+  function formspree(){
+    fetch(form.action,{method:'POST',body:f,headers:{'Accept':'application/json'}}).then(function(r){
+      if(r.ok){thanks();}
+      else{return r.json().then(function(d){st.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):fail;},function(){st.textContent=fail;});}
+    }).catch(function(){st.textContent=fail;}).then(function(){btn.disabled=false;});
+  }
+  if(!GOOGLE_SCRIPT_URL){formspree();return;}
+  var g=new URLSearchParams();f.forEach(function(v,k){if(k.charAt(0)!=='_'&&v)g.set(k,v);});g.set('action','inquiry');
+  fetch(GOOGLE_SCRIPT_URL,{method:'POST',body:g}).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.ok){thanks();btn.disabled=false;}else{f.set('google_sync','Not saved to your sheet ('+((j&&j.error)||'no answer')+')');formspree();}
+  }).catch(function(){f.set('google_sync','Not saved to your sheet (Google not reachable)');formspree();});
 });
 (function(){var d=document.getElementById('thanks');if(!d)return;
 d.addEventListener('click',function(e){
