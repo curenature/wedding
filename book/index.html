@@ -139,6 +139,19 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 .done .sum{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;text-align:left;margin:1.25rem 0;color:var(--ink)}
 .done .acts{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 
+.howto{padding:3rem 0 1rem}
+.howto h2{font:400 2rem/1.15 var(--serif);margin:0 0 1.25rem}
+.howto h3{font:400 1.5rem/1.2 var(--serif);margin:2.5rem 0 .75rem}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:st}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.15rem;counter-increment:st;font-size:.95rem;color:var(--muted)}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--sage);color:#fff;font-weight:600;margin-bottom:.6rem}
+.steps b{display:block;color:var(--ink);font-size:1rem;margin-bottom:.25rem}
+.faq details{border-bottom:1px solid var(--line);padding:.85rem 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-weight:400;font-size:1.3rem;line-height:1;color:var(--muted)}.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:.5rem 0 0;color:var(--muted)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.howto h2{font-size:1.7rem}}
+
 footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @media (max-width:860px){.card{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.pick{grid-template-columns:1fr}.slots{max-height:none}}
 @media (max-width:560px){.wrap{padding:0 1rem}.main,.side{padding:1.5rem 1.15rem}.row{grid-template-columns:1fr}.logo img{width:96px;height:96px}.back{display:none}}
@@ -219,6 +232,27 @@ footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </main>
 
+<section class="howto" id="how" aria-labelledby="h-how">
+  <h2 id="h-how">How booking works</h2>
+  <ol class="steps">
+    <li><b>Choose a meeting</b>Planning your wedding? Pick a quick date check or a video consultation. Already booked? Pick your engagement session or a planning call.</li>
+    <li><b>Pick a day and time</b>Days you can click have open times. Times are shown in your own time zone, and you can change it under the calendar.</li>
+    <li><b>Add your details</b>Your names and email, plus a few details like your wedding date and venue, so I can come prepared.</li>
+    <li><b>You’re scheduled</b>Add the meeting to your calendar on the last screen. I’ll also email you to confirm, with a Google Meet link for video calls.</li>
+  </ol>
+
+  <h3>Questions</h3>
+  <div class="faq">
+    <details><summary>Which meeting should we choose?</summary><p>If you just want to know whether I’m free on your date and what it would cost, choose <b>Check your date</b> (20 minutes by phone). If you’d like to see full galleries and talk through collections and your vision, choose <b>Video consultation</b> (45 minutes). The other meetings are for couples who have already booked.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Every meeting here is free and there’s no obligation. Planning calls come with every package, and the engagement session is included in every wedding collection.</p></details>
+    <details><summary>Do we both need to be there?</summary><p>You’re both very welcome, and it’s great to hear from both of you. If only one of you can make it, that’s fine too.</p></details>
+    <details><summary>How do we reschedule or cancel?</summary><p>Just reply to my confirmation email, or write to <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>, and we’ll find a new time.</p></details>
+    <details><summary>None of the times work for us. What now?</summary><p>Email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a> or call <a href="tel:+16125042090">(612) 504-2090</a> with a few times that suit you, and I’ll do my best to fit you in.</p></details>
+    <details><summary>We didn’t get a confirmation email.</summary><p>Your booking is sent as soon as you see “You’re scheduled”. My confirmation comes from me personally, so it may take a little while. Check your spam or Promotions folder, and if it still hasn’t arrived, email or call me.</p></details>
+    <details><summary>What happens to our details?</summary><p>They’re sent to me by email through Formspree, the form service this site uses, and used only to plan your meeting and your wedding. See the <a href="../privacy">privacy policy</a>.</p></details>
+  </div>
+</section>
+
 <footer><span>© 2026 ChromaGlow Studio LLC</span><span><a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a> · <a href="tel:+16125042090">(612) 504-2090</a> · Serving Minneapolis, St. Paul and the Twin Cities suburbs</span><span style="flex-basis:100%"><a href="../site-map">Site map</a> · <a href="../packages/">Packages</a> · <a href="../agreement/">Client agreement</a> · <a href="../privacy">Privacy policy</a> · <a href="../terms">Terms of use</a></span></footer>
 </div>
 
@@ -226,6 +260,8 @@ footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-s
 /* =====================================================================
    BOOKING SETTINGS: edit this block to change your availability.
    All times below are Minnesota (Central) time.
+   Full how-to: booking-page-guide.html in your Contracts folder.
+   After a change: save, then Commit and Push in GitHub Desktop.
    ===================================================================== */
 var CONFIG = {
   studioTz: "America/Chicago",
