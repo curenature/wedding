@@ -153,6 +153,11 @@ a{text-decoration:none}
 .esign{max-width:640px}
 .esign form{max-width:none}
 .esign [hidden]{display:none!important}
+#schedule .inl{display:grid;gap:.25rem;margin:.35rem 0 .6rem;font-size:.9rem;font-weight:500;color:var(--ink);max-width:440px}
+#schedule .inl input,#schedule .inl select{font:inherit;font-size:1rem}
+#schedule .inl .req{color:#b4544a;font-weight:600}
+#schedule .inl:has(> :is(input,select):not(:required)) .req{display:none}
+#schedule .inl[hidden]{display:none}
 .esign .req{display:none;color:#b4544a;font-weight:600}
 .esign label:has(:required) .req{display:inline}
 .esign .reqnote{font-size:.9rem;color:var(--muted);margin:0}
@@ -396,19 +401,20 @@ var Q={};['total','guests','locations','coverage','addons'].forEach(function(k){
 function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});}
 function fmtDate(v){var p=(v||'').split('-');return p.length===3?new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{dateStyle:'long'}):'';}
 function setK(k,v){document.querySelectorAll('main [data-k="'+k+'"]').forEach(function(x){x.textContent=v||'';});}
+var MOVED={},FINAL=false;function vv(n){return (MOVED[n]&&!FINAL)?'':(E[n].value||'').trim();}
 function fill(){
   var pk=E['package'].value,type=/^Collection/.test(pk)?'Wedding collection':/^Elopement/.test(pk)?'Elopement':/^Ceremony/.test(pk)?'Ceremony coverage':'';
   var pct=type==='Wedding collection'?30:type?50:0,days=type==='Wedding collection'?30:14;
-  var names=[E.client_1_name.value.trim(),E.client_2_name.value.trim()].filter(Boolean).join(' & ');
-  var contact=[E.email.value.trim(),E.client_2_email.value.trim(),E.phone.value.trim()].filter(Boolean).join(' · ');
+  var names=[vv('client_1_name'),vv('client_2_name')].filter(Boolean).join(' & ');
+  var contact=[vv('email'),vv('client_2_email'),vv('phone')].filter(Boolean).join(' · ');
   var tot=parseFloat(Q.total.replace(/[$,\s]/g,'')),ret='',bal='',due='';
   if(tot>0&&pct){ret=money(Math.round(tot*pct)/100);bal=money(Math.round(tot*(100-pct))/100);}
   if(E.wedding_date.value&&type){var p=E.wedding_date.value.split('-'),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
-  var v={names:names,contact:contact,address:E.mailing_address.value.trim(),emergency:E.emergency_contact.value.trim(),event_type:type,package:pk,event_date:fmtDate(E.wedding_date.value),
+  var v={names:names,contact:contact,address:vv('mailing_address'),emergency:vv('emergency_contact'),event_type:type,package:vv('package'),event_date:fmtDate(vv('wedding_date')),
     guests:Q.guests,locations:Q.locations,coverage:Q.coverage,addons:Q.addons,total:tot>0?'$'+money(tot):'',retainer_line:ret?pct+'% = $'+ret:'',balance_line:bal?'$'+bal+(due?' due by '+due:''):'',
     privacy:E.privacy_option.checked?(E.client_1_initials.value.trim().toUpperCase()||'✓'):''};
   Object.keys(v).forEach(function(k){setK(k,v[k]);});
-  ['emergency','guests','locations','coverage','addons'].forEach(function(k){var x=document.querySelector('#schedule [data-k="'+k+'"]');if(!x)return;var dd=x.closest('dd'),dt=dd.previousElementSibling;dd.hidden=dt.hidden=!v[k];});
+  ['emergency','guests','locations','coverage','addons'].forEach(function(k){var x=document.querySelector('#schedule [data-k="'+k+'"]');if(!x)return;var dd=x.closest('dd'),dt=dd.previousElementSibling;dd.hidden=dt.hidden=!v[k]&&!(k==='emergency'&&MOVED.emergency_contact&&!FINAL);});
   E.total_fee.value=v.total;E.retainer.value=ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=due;
   E.guests.value=Q.guests;E.locations.value=Q.locations;E.coverage.value=Q.coverage;E.addons.value=v.addons;
 }
@@ -420,6 +426,21 @@ function fillSigs(when,iso,tz,fp){
   var h=document.getElementById('sign-hint');if(h)h.hidden=true;
   document.getElementById('sigs').classList.remove('pending');
   if(!E.client_2_signature.value.trim())document.getElementById('sig2col').hidden=true;
+}
+// Empty client details are typed straight into Schedule A (the inputs still belong to the signing form).
+if(!q.get('signed')){
+  var MAP={names:[['client_1_name','Your full legal name'],['client_2_name','Partner’s full legal name (if booking as a couple)']],contact:[['email','Your email'],['client_2_email','Partner’s email'],['phone','Phone']],
+    address:[['mailing_address','Mailing address']],emergency:[['emergency_contact','Emergency contact (name and phone)']],package:[['package','Package']],event_date:[['wedding_date','Wedding date']]};
+  Object.keys(MAP).forEach(function(k){var span=document.querySelector('#schedule [data-k="'+k+'"]');if(!span)return;
+    var anchor=span;MAP[k].forEach(function(a){var el=E[a[0]];if(!el||el.value)return;var old=el.closest('label');
+      var lab=document.createElement('label');lab.className='inl noprint';var t=document.createElement('span');t.textContent=a[1];lab.appendChild(t);
+      if(el.required||a[0]==='client_2_name'||a[0]==='client_2_email'){var r=document.createElement('span');r.className='req';r.textContent=' *';t.appendChild(r);}
+      el.setAttribute('form','esign');lab.appendChild(el);anchor.parentNode.insertBefore(lab,anchor.nextSibling);anchor=lab;
+      if(old){old.hidden=true;}MOVED[a[0]]=lab;span.removeAttribute('data-ph');});});
+  [['client_1_name','client_1_signature'],['client_2_name','client_2_signature']].forEach(function(a){if(MOVED[a[0]]){var l=E[a[1]].closest('label'),t=l.querySelector('span');if(t&&t.firstChild)t.firstChild.textContent='Signature: type your full legal name exactly as in Schedule A';}});
+  form.querySelectorAll('.row').forEach(function(r){if(!Array.prototype.some.call(r.children,function(c){return !c.hidden;}))r.hidden=true;});
+  if(Object.keys(MOVED).length){var n2=document.createElement('p');n2.className='reqnote';n2.innerHTML='Please also fill in the empty boxes in <a href="#schedule">Schedule A</a> above.';form.insertBefore(n2,form.querySelector('fieldset'));}
+  document.getElementById('schedule').addEventListener('input',fill);document.getElementById('schedule').addEventListener('change',fill);
 }
 form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
 var TOTAL_OK=parseFloat((Q.total||'').replace(/[$,\s]/g,''))>0;
@@ -442,7 +463,7 @@ function check(){
   ['client_2_name','client_2_signature','client_2_initials'].forEach(function(n){E[n].required=two;});
   E.client_2_signature.setCustomValidity(two&&norm(E.client_2_signature.value)&&norm(E.client_2_signature.value)!==norm(E.client_2_name.value)?'Please type your name exactly as you wrote it above.':'');
 }
-form.addEventListener('input',check);
+form.addEventListener('input',check);document.getElementById('schedule').addEventListener('input',check);
 form.addEventListener('submit',function(e){
   e.preventDefault();if(!TOTAL_OK){document.getElementById('no-price').scrollIntoView({block:'center'});return;}check();if(!form.reportValidity())return;
   var st=document.getElementById('esign-status'),btn=form.querySelector('button[type=submit]');
@@ -475,6 +496,7 @@ form.addEventListener('submit',function(e){
         var cc=f.get('client_2_email')?'&cc='+encodeURIComponent(f.get('client_2_email')):'';
         document.getElementById('esign-msg').value='To: hello@chromaglow.studio\nSubject: We confirm our signed agreement: '+who+'\n\n'+body;
         document.getElementById('esign-mail').href='mailto:hello@chromaglow.studio?subject='+encodeURIComponent('We confirm our signed agreement: '+who)+cc+'&body='+encodeURIComponent(body);
+        FINAL=true;Object.keys(MOVED).forEach(function(n){MOVED[n].hidden=true;});fill();
         fillSigs(f.get('signed_at_local'),f.get('signed_at'),f.get('time_zone'),h);
         document.getElementById('esign-box').hidden=true;d.hidden=false;d.focus();st.textContent='';}
       else{return r.json().then(function(d){st.textContent=(d&&d.errors&&d.errors.length)?d.errors.map(function(x){return x.message}).join(' '):fail;},function(){st.textContent=fail;});}
