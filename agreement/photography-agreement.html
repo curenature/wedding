@@ -417,8 +417,8 @@ function fill(){
   var tot=parseFloat(Q.total.replace(/[$,\s]/g,'')),ret='',bal='',due='';
   if(tot>0&&pct){ret=money(Math.round(tot*pct)/100);bal=money(Math.round(tot*(100-pct))/100);}
   if(E.wedding_date.value&&type){var p=E.wedding_date.value.split('-'),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
-  var v={names:names,contact:contact,address:vv('mailing_address'),emergency:vv('emergency_contact'),event_type:type,package:vv('package'),event_date:fmtDate(vv('wedding_date')),
-    guests:Q.guests,locations:Q.locations||'To be confirmed in your wedding-day timeline',coverage:Q.coverage||'To be confirmed in your wedding-day timeline',addons:Q.addons||'None',total:tot>0?'$'+money(tot):'',retainer_line:ret?pct+'% = $'+ret:'',balance_line:bal?'$'+bal+(due?' due by '+due:''):'',
+  var v={names:names,contact:contact,address:vv('mailing_address'),emergency:vv('emergency_contact')||((MOVED.emergency_contact&&!FINAL)?'':'Not provided'),event_type:type,package:vv('package'),event_date:fmtDate(vv('wedding_date')),
+    guests:Q.guests||'To be confirmed',locations:Q.locations||'To be confirmed in your wedding-day timeline',coverage:Q.coverage||'To be confirmed in your wedding-day timeline',addons:Q.addons||'None',total:tot>0?'$'+money(tot):'',retainer_line:ret?pct+'% = $'+ret:'',balance_line:bal?'$'+bal+(due?' due by '+due:''):'',
     privacy:E.privacy_option.checked?(E.client_1_initials.value.trim().toUpperCase()||'✓'):''};
   Object.keys(v).forEach(function(k){setK(k,v[k]);});
   ['emergency','guests','locations','coverage','addons'].forEach(function(k){var x=document.querySelector('#schedule [data-k="'+k+'"]');if(!x)return;var dd=x.closest('dd'),dt=dd.previousElementSibling;dd.hidden=dt.hidden=!v[k]&&!(k==='emergency'&&MOVED.emergency_contact&&!FINAL);});
