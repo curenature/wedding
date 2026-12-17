@@ -505,7 +505,7 @@ function renderSlots(){
   if(state.notice){$("slots").insertAdjacentHTML("afterbegin",'<p class="empty" role="alert">'+esc(state.notice)+'</p>');state.notice=""}
 }
 $("slots").addEventListener("click",function(e){var s=e.target.closest(".slot");if(!s)return;
-  if(e.target.classList.contains("go")){state.start=+s.dataset.t;show("s-form");$("status").textContent="";return}
+  if(e.target.classList.contains("go")){state.start=+s.dataset.t;show("s-form");state.formAt=Date.now();$("status").textContent="";return}
   $("slots").querySelectorAll(".slot").forEach(function(x){x.classList.toggle("sel",x===s)});
   s.querySelector(".go").focus();});
 
@@ -514,6 +514,9 @@ function stamp(ms){return new Date(ms).toISOString().replace(/[-:]/g,"").replace
 $("book").addEventListener("submit",function(e){
   e.preventDefault();var form=e.target,st=$("status");
   if(form._gotcha.value)return;
+  /* spam guards: real people take a few seconds to fill the form, and don't book twice in a row */
+  if(Date.now()-(state.formAt||0)<4000){st.textContent="Please check your details, then press Schedule meeting again.";return}
+  try{var lastB=+localStorage.getItem("cg_booked")||0;if(Date.now()-lastB<120000){st.innerHTML='You just booked a meeting. To book another, wait a couple of minutes, or email <a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>.';return}}catch(x){}
   var bad=[].filter.call(form.elements,function(el){return el.willValidate&&!el.checkValidity()});
   if(bad.length){st.textContent="Please check: "+bad.map(function(el){var l=el.closest("[data-label]");return l?l.dataset.label:el.name}).join(", ")+".";bad[0].focus();return}
   var t=state.type,end=state.start+t.mins*6e4,f=new FormData(form);
@@ -526,7 +529,7 @@ $("book").addEventListener("submit",function(e){
   f.set("where",where());
   f.delete("_gotcha");
   var btn=$("submit");btn.disabled=true;st.textContent="Booking…";
-  function done(){btn.disabled=false;confirmScreen(end)}
+  function done(){btn.disabled=false;try{localStorage.setItem("cg_booked",Date.now())}catch(x){}confirmScreen(end)}
   function fail(){btn.disabled=false;
     var body=[];f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)body.push(k.replace(/_/g," ")+": "+v)});
     st.innerHTML='Something went wrong. Please try again, or <a href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent(f.get("_subject"))+'&body='+encodeURIComponent(body.join("\n"))+'">email me this request</a>.'}
