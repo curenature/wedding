@@ -282,7 +282,7 @@ a{text-decoration:none}
 <p class="fine" id="sign-hint">Sign using the <a href="#sign-online">form below</a>. Your typed signatures, names and the signing date appear here once you sign. I countersign by replying to your confirmation email.</p></section>
 <section id="sign-online" class="esign"><h2>Sign online</h2>
 <div id="esign-box" class="noprint">
-<p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. If you’re booking as a couple, each of you types your own name and initials. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
+<p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. Each partner types their own name and initials. We recommend that both of you sign. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
 <p class="note" id="need-link" hidden>Online signing works only through your <strong>personal agreement link</strong>, which I email you when you’re ready to book. To get yours, send the <a href="../#inquire">Check Your Date</a> form or email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
 <form id="esign" action="" data-action="https://formspree.io/f/mbgydawq" method="POST">
   <p class="blocked" id="no-price" hidden><strong>This agreement can’t be signed yet because the price is missing.</strong> Please ask me for your personal agreement link at <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
@@ -311,7 +311,7 @@ a{text-decoration:none}
     <label>Package<select name="package" required><option value="">Choose your package</option><option>Collection 6 (6 hours)</option><option>Collection 8 (8 hours)</option><option>Collection 10 (10 hours)</option><option>Ceremony Coverage (2 hours)</option><option>Elopement 2 (2 hours)</option><option>Elopement 3 (3 hours)</option><option>Elopement 4 (4 hours)</option></select></label>
   </div>
   <fieldset class="signer">
-    <legend>Client 1</legend>
+    <legend>Partner 1</legend>
     <div class="row">
       <label>Full legal name<input name="client_1_name" required autocomplete="name"></label>
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
@@ -325,13 +325,13 @@ a{text-decoration:none}
     <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_1_signature" required autocomplete="off" placeholder="Your full name"></label>
   </fieldset>
   <fieldset class="signer">
-    <legend>Client 2 <small>(if you’re booking as a couple)</small></legend>
+    <legend>Partner 2 <small>(optional, but we recommend both partners sign)</small></legend>
     <div class="row">
       <label>Full legal name<input name="client_2_name" autocomplete="off"></label>
       <label>Email<input type="email" name="client_2_email" autocomplete="off"></label>
     </div>
     <label>Initials: I understand the retainer is non-refundable and the cancellation terms (sections 3 and 7)<input class="ini" name="client_2_initials" maxlength="4" autocomplete="off"></label>
-    <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_2_signature" autocomplete="off" placeholder="Partner’s full name"></label>
+    <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_2_signature" autocomplete="off" placeholder="Partner 2’s full name"></label>
   </fieldset>
   <label class="check"><input type="checkbox" name="privacy_option" value="Yes: do not share our images publicly">Privacy option (section 11): please don’t share our images publicly.</label>
   <label class="check"><input type="checkbox" name="esign_consent" value="Yes" required><span>I agree to sign this Agreement electronically and to get notices and records by email, under the federal ESIGN Act and Minnesota’s Uniform Electronic Transactions Act. I understand my typed name is my legal signature, that I can ask for a paper copy at no cost, and that I can withdraw this consent for future documents by emailing hello@chromaglow.studio.</span></label>
@@ -436,7 +436,7 @@ function fillSigs(when,iso,tz,fp){
 }
 // Empty client details are typed straight into Schedule A (the inputs still belong to the signing form).
 if(!q.get('signed')){
-  var MAP={names:[['client_1_name','Your full legal name'],['client_2_name','Partner’s full legal name (if booking as a couple)']],contact:[['email','Your email'],['client_2_email','Partner’s email'],['phone','Phone']],
+  var MAP={names:[['client_1_name','Partner 1’s full legal name'],['client_2_name','Partner 2’s full legal name']],contact:[['email','Partner 1’s email'],['client_2_email','Partner 2’s email'],['phone','Phone']],
     address:[['mailing_address','Mailing address']],emergency:[['emergency_contact','Emergency contact (name and phone)']],package:[['package','Package']],event_date:[['wedding_date','Wedding date']]};
   Object.keys(MAP).forEach(function(k){var span=document.querySelector('#schedule [data-k="'+k+'"]');if(!span)return;
     var anchor=span;MAP[k].forEach(function(a){var el=E[a[0]];if(!el||el.value)return;var old=el.closest('label');
