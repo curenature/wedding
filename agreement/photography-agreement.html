@@ -325,9 +325,9 @@ a{text-decoration:none}
     <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_1_signature" required autocomplete="off" placeholder="Your full name"></label>
   </fieldset>
   <fieldset class="signer">
-    <legend>Partner 2 <small>(optional, but we recommend both partners sign)</small></legend>
+    <legend>Partner 2 <small>(signing is optional, but we recommend both partners sign)</small></legend>
     <div class="row">
-      <label>Full legal name<input name="client_2_name" autocomplete="off"></label>
+      <label>Full legal name<input name="client_2_name" autocomplete="off" required></label>
       <label>Email<input type="email" name="client_2_email" autocomplete="off"></label>
     </div>
     <label>Initials: I understand the retainer is non-refundable and the cancellation terms (sections 3 and 7)<input class="ini" name="client_2_initials" maxlength="4" autocomplete="off"></label>
@@ -471,8 +471,8 @@ if(q.get('signed')&&q.get('sig1')){
 }
 function check(){
   E.client_1_signature.setCustomValidity(norm(E.client_1_signature.value)&&norm(E.client_1_signature.value)!==norm(E.client_1_name.value)?'Please type your name exactly as you wrote it above.':'');
-  var two=!!norm(E.client_2_name.value)||!!norm(E.client_2_signature.value)||!!norm(E.client_2_initials.value);
-  ['client_2_name','client_2_signature','client_2_initials'].forEach(function(n){E[n].required=two;});
+  var two=!!norm(E.client_2_signature.value)||!!norm(E.client_2_initials.value);E.client_2_name.required=true;
+  ['client_2_signature','client_2_initials'].forEach(function(n){E[n].required=two;});
   E.client_2_signature.setCustomValidity(two&&norm(E.client_2_signature.value)&&norm(E.client_2_signature.value)!==norm(E.client_2_name.value)?'Please type your name exactly as you wrote it above.':'');
 }
 form.addEventListener('input',check);document.getElementById('schedule').addEventListener('input',check);
