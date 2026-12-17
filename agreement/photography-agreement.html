@@ -260,9 +260,9 @@ a{text-decoration:none}
 <dt>Location(s) and addresses</dt><dd><span class="blank " data-k="locations" data-ph="as in your quote"></span></dd>
 <dt>Coverage start and end time</dt><dd><span class="blank " data-k="coverage" data-ph="as in your quote"></span></dd>
 <dt>Add-ons</dt><dd><span class="blank " data-k="addons" data-ph="as in your quote"></span><br><small>Second photographer, extra hours, travel beyond the Twin Cities, products</small></dd>
-<dt>Total fee</dt><dd><span class="blank short" data-k="total" data-ph="as in your quote"></span>, plus any applicable sales tax</dd>
-<dt>Retainer, due at signing</dt><dd><span class="blank short" data-k="retainer_line" data-ph="as in your quote"></span><br><small>30% for wedding collections, 50% for elopements and ceremony coverage</small></dd>
-<dt>Balance</dt><dd><span class="blank short" data-k="balance_line" data-ph="as in your quote"></span><br><small>30 days before a wedding, 14 days before an elopement or ceremony</small></dd>
+<dt>Total fee</dt><dd><span class="blank short" data-k="total" data-ph="set in your personal agreement"></span>, plus any applicable sales tax</dd>
+<dt>Retainer, due at signing</dt><dd><span class="blank short" data-k="retainer_line" data-ph="set in your personal agreement"></span><br><small>30% for wedding collections, 50% for elopements and ceremony coverage</small></dd>
+<dt>Balance</dt><dd><span class="blank short" data-k="balance_line" data-ph="set in your personal agreement"></span><br><small>30 days before a wedding, 14 days before an elopement or ceremony</small></dd>
 </dl></section>
 <section id="sign"><h2>Signatures</h2>
 <p>By signing, Client confirms they have read and agree to this Agreement, including the non-refundable retainer, the cancellation terms and the image-use terms.</p>
@@ -405,9 +405,10 @@ function fill(){
   if(tot>0&&pct){ret=money(Math.round(tot*pct)/100);bal=money(Math.round(tot*(100-pct))/100);}
   if(E.wedding_date.value&&type){var p=E.wedding_date.value.split('-'),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
   var v={names:names,contact:contact,address:E.mailing_address.value.trim(),emergency:E.emergency_contact.value.trim(),event_type:type,package:pk,event_date:fmtDate(E.wedding_date.value),
-    guests:Q.guests,locations:Q.locations,coverage:Q.coverage,addons:Q.addons||(tot>0?'None':''),total:tot>0?'$'+money(tot):'',retainer_line:ret?pct+'% = $'+ret:'',balance_line:bal?'$'+bal+(due?' due by '+due:''):'',
+    guests:Q.guests,locations:Q.locations,coverage:Q.coverage,addons:Q.addons,total:tot>0?'$'+money(tot):'',retainer_line:ret?pct+'% = $'+ret:'',balance_line:bal?'$'+bal+(due?' due by '+due:''):'',
     privacy:E.privacy_option.checked?(E.client_1_initials.value.trim().toUpperCase()||'✓'):''};
   Object.keys(v).forEach(function(k){setK(k,v[k]);});
+  ['emergency','guests','locations','coverage','addons'].forEach(function(k){var x=document.querySelector('#schedule [data-k="'+k+'"]');if(!x)return;var dd=x.closest('dd'),dt=dd.previousElementSibling;dd.hidden=dt.hidden=!v[k];});
   E.total_fee.value=v.total;E.retainer.value=ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=due;
   E.guests.value=Q.guests;E.locations.value=Q.locations;E.coverage.value=Q.coverage;E.addons.value=v.addons;
 }
