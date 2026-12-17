@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Photography Agreement | ChromaGlow Studio</title>
@@ -282,7 +283,8 @@ a{text-decoration:none}
 <section id="sign-online" class="esign"><h2>Sign online</h2>
 <div id="esign-box" class="noprint">
 <p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. If you’re booking as a couple, each of you types your own name and initials. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
-<form id="esign" action="https://formspree.io/f/mbgydawq" method="POST">
+<p class="note" id="need-link" hidden>Online signing works only through your <strong>personal agreement link</strong>, which I email you when you’re ready to book. To get yours, send the <a href="../#inquire">Check Your Date</a> form or email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
+<form id="esign" action="" data-action="https://formspree.io/f/mbgydawq" method="POST">
   <p class="blocked" id="no-price" hidden><strong>This agreement can’t be signed yet because the price is missing.</strong> Please ask me for your personal agreement link at <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
   <p class="reqnote"><span style="color:#b4544a;font-weight:600">*</span> Required</p>
   <input type="hidden" name="_subject" value="Signed photography agreement">
@@ -334,6 +336,9 @@ a{text-decoration:none}
   <label class="check"><input type="checkbox" name="privacy_option" value="Yes: do not share our images publicly">Privacy option (section 11): please don’t share our images publicly.</label>
   <label class="check"><input type="checkbox" name="esign_consent" value="Yes" required><span>I agree to sign this Agreement electronically and to get notices and records by email, under the federal ESIGN Act and Minnesota’s Uniform Electronic Transactions Act. I understand my typed name is my legal signature, that I can ask for a paper copy at no cost, and that I can withdraw this consent for future documents by emailing hello@chromaglow.studio.</span></label>
   <label class="check"><input type="checkbox" name="agreed" value="Yes" required><span>I have read and agree to this Photography Agreement (version 2026-12-16), including the non-refundable retainer, the cancellation terms and the image-use terms.</span></label>
+  <details class="why-fs" style="font-size:.9rem;color:var(--muted)"><summary style="cursor:pointer;font-weight:500">What happens when I click Sign?</summary>
+  <p style="margin:.5rem 0 0">Your signed agreement is sent to me through <strong>Formspree</strong>, a secure form service (HTTPS) that this website uses to deliver forms to my email. It sends your details from Schedule A, your initials and typed signatures, your choices above, the date and time, your time zone and browser, and a “fingerprint” of the exact contract text.</p>
+  <p style="margin:.5rem 0 0">This gives us both a dated record of what was signed, so the agreement can’t be changed later without it showing. I use it only for your booking. Nothing is used for marketing or sold. See my <a href="../privacy">privacy policy</a>.</p></details>
   <button class="btn" type="submit">Sign the agreement</button>
   <p id="esign-status" role="status" style="margin:0;color:var(--muted)"></p>
 </form>
@@ -445,6 +450,11 @@ if(!q.get('signed')){
 }
 form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
 var TOTAL_OK=parseFloat((Q.total||'').replace(/[$,\s]/g,''))>0;
+// Spam protection: signing works only from a personal link (names, email, date, package and price), and only with JavaScript on.
+var LINK_OK=TOTAL_OK&&!!(q.get('names')&&q.get('email')&&q.get('date')&&q.get('package'));
+var LOADED_AT=Date.now();
+if(LINK_OK){form.action=form.getAttribute('data-action');}
+else if(!q.get('signed')){var bx=document.getElementById('esign-box'),nl=document.getElementById('need-link');bx.parentNode.insertBefore(nl,bx);bx.hidden=true;nl.hidden=false;}
 if(!TOTAL_OK&&!q.get('signed')){document.getElementById('no-price').hidden=false;var sb=form.querySelector('button[type=submit]');sb.disabled=true;sb.style.opacity='.4';sb.style.cursor='not-allowed';}
 // Signed copy view: the link in the "Signed agreement" email shows the agreement exactly as signed.
 if(q.get('signed')&&q.get('sig1')){
@@ -466,7 +476,7 @@ function check(){
 }
 form.addEventListener('input',check);document.getElementById('schedule').addEventListener('input',check);
 form.addEventListener('submit',function(e){
-  e.preventDefault();if(!TOTAL_OK){document.getElementById('no-price').scrollIntoView({block:'center'});return;}check();if(!form.reportValidity())return;
+  e.preventDefault();if(!LINK_OK){return;}if(Date.now()-LOADED_AT<20000){document.getElementById('esign-status').textContent='Please take a moment to read the agreement before signing.';return;}if(!TOTAL_OK){document.getElementById('no-price').scrollIntoView({block:'center'});return;}check();if(!form.reportValidity())return;
   var st=document.getElementById('esign-status'),btn=form.querySelector('button[type=submit]');
   if(E._gotcha.value){return;}
   var now=new Date();
