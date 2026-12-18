@@ -541,11 +541,11 @@ $("book").addEventListener("submit",function(e){
   function send(){fetch(CONFIG.endpoint,{method:"POST",body:f,headers:{"Accept":"application/json"}}).then(function(r){r.ok?done():fail()}).catch(fail)}
   if(!CONFIG.googleScriptUrl){send();return}
   var details=[];f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)details.push(k.replace(/_/g," ")+": "+v)});
-  var cp=new URLSearchParams();f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)cp.set(k,v)});cp.set("subject",f.get("_subject"));cp.set("action","book");cp.set("start",state.start);cp.set("end",end);
+  var cp=new URLSearchParams();f.forEach(function(v,k){if(k.charAt(0)!=="_"&&v)cp.set(k,v)});cp.set("subject",f.get("_subject"));cp.set("next_steps",DONE[t.id]||"");cp.set("action","book");cp.set("start",state.start);cp.set("end",end);
   cp.set("title",t.name+": "+f.get("names"));cp.set("where",where());cp.set("details","Booked at chromaglow.studio/book\n\n"+details.join("\n"));
   fetch(CONFIG.googleScriptUrl,{method:"POST",body:cp}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.taken){btn.disabled=false;st.textContent="";state.start=null;state.notice="Sorry, someone just booked that time. Please pick another.";calReady=false;show("s-time");renderCal();loadCal();$("times").hidden=false;return}
-    if(j&&j.ok){done();return}
+    if(j&&j.ok){state.mailed=j.mailed?f.get("email"):"";done();return}
     f.set("google_sync","Not saved to your calendar or sheet, please add it yourself ("+((j&&j.error)||"no answer")+")");send();
   }).catch(function(){f.set("google_sync","Not saved to your calendar or sheet, please add it yourself (Google not reachable)");send()});
 });
@@ -561,7 +561,7 @@ var DONE={
 };
 function confirmScreen(end){
   var t=state.type,w=where();
-  $("done-msg").textContent="Thank you! I’ll confirm by email within one business day. "+(DONE[t.id]||"");
+  $("done-msg").textContent=(state.mailed?"Thank you! A confirmation email is on its way to "+state.mailed+". If you don’t see it in a few minutes, check your spam folder. ":"Thank you! I’ll confirm by email within one business day. ")+(DONE[t.id]||"");state.mailed="";
   $("done-sum").innerHTML="<b>"+esc(t.name)+"</b> with Andrew Parfenov<br>"+esc(whenText())+"<br><span style='color:var(--muted)'>"+esc(tzName(state.tz,state.start))+"<br>"+esc(w)+"</span>";
   var title=t.name+" with Andrew (ChromaGlow Studio)",details="Booked at chromaglow.studio/book. Andrew will confirm by email. Questions: "+CONFIG.email;
   $("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+stamp(state.start)+"/"+stamp(end)+"&details="+encodeURIComponent(details)+"&location="+encodeURIComponent(w);
