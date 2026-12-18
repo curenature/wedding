@@ -152,6 +152,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}.howto h2{font-size:1.7rem}}
 
+.hint{margin:-.25rem 0 .75rem;font-size:.85rem;color:var(--muted)}.hint b{color:var(--ink)}
 footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @media (max-width:860px){.card{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.pick{grid-template-columns:1fr}.slots{max-height:none}}
 @media (max-width:560px){.wrap{padding:0 1rem}.main,.side{padding:1.5rem 1.15rem}.row{grid-template-columns:1fr}.logo img{width:96px;height:96px}.back{display:none}}
@@ -195,6 +196,7 @@ footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-s
         </div>
         <div class="times" id="times" hidden>
           <h3 id="times-title"></h3>
+          <p class="hint" id="times-hint">Tap a time, then press <b>Next</b> to add your details.</p>
           <div class="slots" id="slots"></div>
         </div>
       </div>
@@ -268,24 +270,24 @@ var CONFIG = {
   endpoint: "https://formspree.io/f/mbgydawq",   // where bookings are sent (your Formspree form)
   email: "hello@chromaglow.studio",
   minNoticeHours: 24,    // no bookings sooner than this
-  daysAhead: 60,         // how far ahead calls can be booked
+  daysAhead: 120,        // how far ahead calls can be booked (the Google script allows up to 130)
   slotStep: 30,          // start times every 30 minutes
   bufferMins: 15,        // gap kept free after each meeting
   sunLat: 44.98, sunLon: -93.27,   // Minneapolis, used for golden-hour engagement times
 
   // Weekly hours for calls and meetings. 0 = Sunday ... 6 = Saturday. [] = day off.
   hours: {
-    0: [],
+    0: [["10:00","19:00"]],
     1: [["10:00","19:00"]],
     2: [["10:00","19:00"]],
     3: [["10:00","19:00"]],
     4: [["10:00","19:00"]],
-    5: [["10:00","14:00"]],
-    6: []
+    5: [["10:00","19:00"]],
+    6: [["10:00","19:00"]]
   },
 
   // Whole days off (YYYY-MM-DD): wedding days, holidays, vacations.
-  blockedDates: ["2026-12-24","2026-12-25","2026-12-31","2027-01-01"],
+  blockedDates: [],
 
   // Times you're already busy, so nobody can pick them.
   // Format: "YYYY-MM-DD HH:MM-HH:MM", for example "2027-01-06 14:00-15:00".
@@ -501,13 +503,14 @@ function renderSlots(){
   $("times-title").textContent=new Date(Date.UTC(p[0],p[1]-1,p[2])).toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"});
   if(state.type.golden)$("times-title").textContent+=" · sunset "+fmtTime(sunset(p[0],p[1],p[2]),state.tz);
   var showCentral=state.tz!==CONFIG.studioTz;
+  $("times-hint").hidden=!list.length;
   $("slots").innerHTML=list.length?list.map(function(t){
     return '<div class="slot" data-t="'+t+'"><button type="button" class="t" aria-label="'+fmtTime(t,state.tz)+(showCentral?" ("+fmtTime(t,CONFIG.studioTz)+" Central)":"")+'">'+fmtTime(t,state.tz)+'</button><button type="button" class="go">Next</button></div>'}).join("")
     :'<p class="empty">No times left on this day. Try another date.</p>';
   if(state.notice){$("slots").insertAdjacentHTML("afterbegin",'<p class="empty" role="alert">'+esc(state.notice)+'</p>');state.notice=""}
 }
 $("slots").addEventListener("click",function(e){var s=e.target.closest(".slot");if(!s)return;
-  if(e.target.classList.contains("go")){state.start=+s.dataset.t;show("s-form");state.formAt=Date.now();$("status").textContent="";return}
+  if(e.target.classList.contains("go")){state.start=+s.dataset.t;var wd=document.querySelector("#book [name=wedding_date]");if(wd)wd.min=state.date;show("s-form");state.formAt=Date.now();$("status").textContent="";return}
   $("slots").querySelectorAll(".slot").forEach(function(x){x.classList.toggle("sel",x===s)});
   s.querySelector(".go").focus();});
 
@@ -520,7 +523,7 @@ $("book").addEventListener("submit",function(e){
   if(Date.now()-(state.formAt||0)<4000){st.textContent="Please check your details, then press Schedule meeting again.";return}
   try{var lastB=+localStorage.getItem("cg_booked")||0;if(Date.now()-lastB<120000){st.innerHTML='You just booked a meeting. To book another, wait a couple of minutes, or email <a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>.';return}}catch(x){}
   var bad=[].filter.call(form.elements,function(el){return el.willValidate&&!el.checkValidity()});
-  if(bad.length){st.textContent="Please check: "+bad.map(function(el){var l=el.closest("[data-label]");return l?l.dataset.label:el.name}).join(", ")+".";bad[0].focus();return}
+  if(bad.length){st.textContent="Please check: "+bad.map(function(el){var l=el.closest("[data-label]");var n=l?l.dataset.label:el.name;return el.validity.rangeUnderflow?n+" (it can’t be before "+new Date(el.min+"T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+")":n}).join(", ")+".";bad[0].focus();return}
   var t=state.type,end=state.start+t.mins*6e4,f=new FormData(form);
   var central=fmt(state.start,CONFIG.studioTz,{weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" Central";
   f.set("_subject",t.name+": "+f.get("names")+" ("+central+")"+(f.get("wedding_date")?" · wedding "+f.get("wedding_date"):""));

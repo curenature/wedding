@@ -302,6 +302,8 @@ window.addEventListener('resize',upd);upd()})();
 var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc6kzbxtT3VqwI4P4Ra2Jbyw5KV8B7s9T4L0Qz9J0jSDJlNb4J69QTLWkZ2yZ7Y1vmrQ/exec";
 // Inquiries go to Formspree (the form's action) unless the Google script is set above. With JavaScript on,
 // the form sends in the background and shows a thank-you here; without it, the browser posts to Formspree.
+(function(){var d=document.querySelector('#inquiry [name=date]');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+d.addEventListener('input',function(){d.setCustomValidity(d.value&&d.value<d.min?'Please choose a date in the future.':'')});})();
 var INQ_STARTED=0;document.getElementById('inquiry').addEventListener('focusin',function(){if(!INQ_STARTED)INQ_STARTED=Date.now();});
 document.getElementById('inquiry').addEventListener('submit',function(e){
   e.preventDefault();
