@@ -334,8 +334,10 @@ var CONFIG = {
   ],
 
   quotes: [
-    ["Andrew had great energy and was a lot of fun to work with. He utilized the space and lighting really well and gave great direction.","Sam Teitelbaum"],
-    ["His clear directions, flexibility, and journalistic style made our wedding photo experience seamless and beautiful.","Stacy Dietrich"]
+    ["…He has such a great eye for lighting and composition – there isn’t a single photo from the day that I don’t like.","Noah B.","https://loox.io/post/quickview/sxXs2f8VYJ?p=4834265038926&h=1795484677800"],
+    ["…On such a high-stress day, his calm, upbeat energy was much appreciated.","Noelia","https://loox.io/post/quickview/rQD25uj4-Zw?p=4834265038926&h=1795484677800"],
+    ["…Andrew has our highest level of recommendation and is phenomenal at his job.","Sam","https://loox.io/post/quickview/SDIDTmTelay?p=4834265038926&h=1795484677800"],
+    ["…His ability to adapt to the environment and use creativity to capture the most beautiful images is incredible.","Chandler H.","https://loox.io/post/quickview/n8t_sftg5m?p=4834265038926&h=1795484677800"]
   ]
 };
 /* ===================================================================== */
@@ -433,7 +435,7 @@ function where(){var t=state.type,f=document.querySelector('#book [name=session_
 function whenText(){var t=state.type,e=state.start+t.mins*6e4;
   return fmtTime(state.start,state.tz)+" – "+fmtTime(e,state.tz)+", "+fmt(state.start,state.tz,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
 var qi=Math.floor(Math.random()*CONFIG.quotes.length);
-$("side-quote").innerHTML="“"+esc(CONFIG.quotes[qi][0])+"”<cite>"+esc(CONFIG.quotes[qi][1])+"</cite>";
+var Q=CONFIG.quotes[qi];$("side-quote").innerHTML="“"+esc(Q[0])+"”<cite>— <a href=\""+esc(Q[2])+"\" target=\"_blank\" rel=\"noopener\">"+esc(Q[1])+"</a>, Bellagala review · <a href=\"../reviews/\">All reviews</a></cite>";
 function renderSide(){
   var t=state.type,m=$("side-meta"),c=$("side-covers");
   if(!t){$("side-title").textContent="Let’s talk about your wedding";m.innerHTML="";$("side-note").hidden=false;c.hidden=true;return}
