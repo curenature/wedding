@@ -299,7 +299,7 @@ window.addEventListener('resize',upd);upd()})();
 // Google sync: paste your Google script's Web app URL (ends in /exec) between the quotes.
 // Then each inquiry is added to the "Inquiries" tab of your Google Sheet and emailed to you,
 // and Formspree is only used as a backup if Google can't be reached. Leave it empty to use Formspree.
-var GOOGLE_SCRIPT_URL = "";
+var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc6kzbxtT3VqwI4P4Ra2Jbyw5KV8B7s9T4L0Qz9J0jSDJlNb4J69QTLWkZ2yZ7Y1vmrQ/exec";
 // Inquiries go to Formspree (the form's action) unless the Google script is set above. With JavaScript on,
 // the form sends in the background and shows a thank-you here; without it, the browser posts to Formspree.
 var INQ_STARTED=0;document.getElementById('inquiry').addEventListener('focusin',function(){if(!INQ_STARTED)INQ_STARTED=Date.now();});
