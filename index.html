@@ -271,7 +271,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
         <label>Wedding date<input type="date" name="date"></label>
         <label>Venue or city<input name="venue"></label>
       </div>
-      <label>Package<select name="package"><option>Not sure yet</option><option>Collection 6 (6 hours)</option><option>Collection 8 (8 hours)</option><option>Collection 10 (10 hours)</option><option>Ceremony Coverage (2 hours)</option><option>Elopement 2 (2 hours)</option><option>Elopement 3 (3 hours)</option><option>Elopement 4 (4 hours)</option></select></label>
+      <label>Package<select name="package"><option>Not sure yet</option><option>Collection 6 (6 hours)</option><option>Collection 8 (8 hours)</option><option>Collection 10 (10 hours)</option><option>Ceremony Coverage (2 hours)</option><option>Elopement 2 (2 hours)</option><option>Elopement 3 (3 hours)</option><option>Elopement 4 (4 hours)</option><option value="Engagement Session (1 hour)">Engagement Session only (1 hour)</option></select></label>
       <label>Anything else I should know?<textarea name="message" rows="4"></textarea></label>
       <button class="btn" type="submit">Check my date</button>
       <p class="trust">No obligation. I’ll reply with availability and a custom quote.</p>
@@ -310,6 +310,7 @@ var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc6kzbxtT3VqwI
 // the form sends in the background and shows a thank-you here; without it, the browser posts to Formspree.
 (function(){var d=document.querySelector('#inquiry [name=date]');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 d.addEventListener('input',function(){d.setCustomValidity(d.value&&d.value<d.min?'Please choose a date in the future.':'')});})();
+(function(){var p=new URLSearchParams(location.search).get('package');var s=document.querySelector('#inquiry [name=package]');if(p!=='engagement'||!s)return;s.value='Engagement Session (1 hour)';})();
 var INQ_STARTED=0;document.getElementById('inquiry').addEventListener('focusin',function(){if(!INQ_STARTED)INQ_STARTED=Date.now();});
 document.getElementById('inquiry').addEventListener('submit',function(e){
   e.preventDefault();
