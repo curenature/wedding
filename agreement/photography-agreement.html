@@ -179,6 +179,9 @@ a{text-decoration:none}
 .esign fieldset.share-choice{border:1px solid var(--line);border-radius:4px;padding:1rem 1.25rem 1.25rem;margin:0;display:grid;gap:.8rem}
 .esign fieldset.share-choice legend{font-size:1.2rem}
 .esign .share-intro{margin:0;color:var(--muted)}
+.share-opts{display:grid;gap:.6rem;margin:0 0 1rem}
+.share-opts label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;font:inherit;font-size:1rem;line-height:inherit;font-weight:400;color:var(--muted);margin:0}
+.share-opts input{width:1.2rem;height:1.2rem;margin:.25rem 0 0;flex:none;accent-color:var(--sage)}
 .esign .ini{max-width:8ch;text-transform:uppercase}
 .esign .row{align-items:end}
 .signed{background:var(--surface);border-left:3px solid var(--sage);padding:1.25rem 1.5rem;border-radius:4px;margin-top:1.5rem}
@@ -228,7 +231,7 @@ a{text-decoration:none}
 <li><strong>Print release.</strong> The license in item 2 above is Client’s print release. Client may show this section to any print lab that asks for permission from the photographer. Photographer is not responsible for the quality of prints made at other labs, but is happy to recommend one.</li>
 <li><strong>What isn’t included.</strong> Client may not sell or license the images, use them in advertising, enter them in contests, claim them as Client’s own work, or apply edits or filters that substantially change them and then share them as Photographer’s work. Vendors (such as venues, florists and planners) who want to use the images must ask Photographer.</li>
 </ol></section><section id="s11"><h2>11. Photographer’s use of images</h2><p>Client agrees that Photographer may use images from the event to show Photographer’s work, for example on Photographer’s website, social media, blog, portfolio, advertising, contests and in submissions to publications, and may share them with the event’s vendors for their own promotion. Photographer will never sell the images to a third party for their own advertising without Client’s written permission.</p>
-<p><strong>Sharing choice:</strong> Client chooses one of these options when signing (online, or by ticking a box on the paper version):</p><ul><li><strong>A. Share freely.</strong> Photographer may share the images as described above, and may name or tag Client.</li><li><strong>B. Share without names.</strong> Photographer may share the images as described above, but will not publish Client’s names, tag Client on social media or otherwise identify Client by name. Photographer may still name the venue, the city and the season, and will ask vendors who receive images not to name or tag Client.</li></ul><p>Client’s choice: <span class="blank" data-k="sharing" data-ph="not chosen"></span>. If no option is chosen, option A applies. Keeping the images completely private is not one of these options. It is possible only if Client and Photographer agree to it in writing, as a change to this Agreement under section 15 (an email from Photographer confirming it is enough). Unless that written change exists, the option chosen here applies.</p></section><section id="s12"><h2>12. Limits of responsibility</h2><ol>
+<p><strong>Sharing choice:</strong> Client chooses one of these options (here, by selecting it; on the paper version, by ticking a box):</p><div class="share-opts"><label><input type="radio" name="sharing_choice" value="A. Share freely" form="esign" required><span><strong>A. Share freely.</strong> Photographer may share the images as described above, and may name or tag Client.</span></label><label><input type="radio" name="sharing_choice" value="B. Share without names" form="esign"><span><strong>B. Share without names.</strong> Photographer may share the images as described above, but will not publish Client’s names, tag Client on social media or otherwise identify Client by name. Photographer may still name the venue, the city and the season, and will ask vendors who receive images not to name or tag Client.</span></label></div><p>If no option is chosen, option A applies. Keeping the images completely private is not one of these options. It is possible only if Client and Photographer agree to it in writing, as a change to this Agreement under section 15 (an email from Photographer confirming it is enough). Unless that written change exists, the option chosen here applies.</p></section><section id="s12"><h2>12. Limits of responsibility</h2><ol>
 <li>Photographer uses professional equipment and takes reasonable steps to protect images, including backup equipment and backup copies. Even so, equipment failure, memory card damage, theft or loss can happen. If images are lost or damaged for any reason, Photographer’s total responsibility is limited to a refund of the fees Client paid under this Agreement, in proportion to the part of the coverage that was lost, and never more than the total fee.</li>
 <li>Photographer is not responsible for indirect or consequential losses, such as the cost of re-staging an event or emotional distress, to the extent the law allows.</li>
 <li>Photographer is not responsible for photos that are missed or limited because of things outside Photographer’s control, such as the couple, family or wedding party running late, schedule changes, weather, lighting at the location, decorations, or rules of the venue or officiant.</li>
@@ -307,6 +310,8 @@ a{text-decoration:none}
   <input type="hidden" name="coverage" value="">
   <input type="hidden" name="addons" value="">
   <input type="hidden" name="signed_copy_link" value="">
+<input type="hidden" name="seal" value="">
+<input type="hidden" name="sealed_terms" value="">
   <input type="hidden" name="signed_at" value="">
   <input type="hidden" name="signed_at_local" value="">
   <input type="hidden" name="time_zone" value="">
@@ -339,11 +344,11 @@ a{text-decoration:none}
     <label>Initials: I understand the retainer is non-refundable and the cancellation terms (sections 3 and 7)<input class="ini" name="client_2_initials" maxlength="4" autocomplete="off"></label>
     <label>Signature: type your full legal name exactly as above<input class="sig-input" name="client_2_signature" autocomplete="off" placeholder="Partner 2’s full name"></label>
   </fieldset>
-  <fieldset class="share-choice"><legend>Sharing your photos (section 11)<span class="req" aria-hidden="true"> *</span></legend><p class="share-intro">I love featuring weddings on my website and social media. Please choose one:</p><label class="check"><input type="radio" name="sharing_choice" value="A. Share freely" required><span><strong>Share freely.</strong> You may share our photos and name or tag us.</span></label><label class="check"><input type="radio" name="sharing_choice" value="B. Share without names"><span><strong>Share without names.</strong> You may share our photos, but please don’t name or tag us.</span></label><p class="share-intro">Need your photos kept completely private? Please email me before signing. It only applies if I confirm it to you in writing.</p></fieldset>
+  <fieldset class="share-choice"><legend>Sharing your photos (section 11)<span class="req" aria-hidden="true"> *</span></legend><p class="share-intro">I love featuring weddings on my website and social media. Please choose A or B in <a href="#s11">section 11</a> above.</p><p class="share-intro">Your choice: <strong class="blank" data-k="sharing" data-ph="not chosen yet"></strong></p><p class="share-intro">Need your photos kept completely private? Please email me before signing. It only applies if I confirm it to you in writing.</p></fieldset>
   <label class="check"><input type="checkbox" name="esign_consent" value="Yes" required><span>I agree to sign this Agreement electronically and to get notices and records by email, under the federal ESIGN Act and Minnesota’s Uniform Electronic Transactions Act. I understand my typed name is my legal signature, that I can ask for a paper copy at no cost, and that I can withdraw this consent for future documents by emailing hello@chromaglow.studio.</span></label>
   <label class="check"><input type="checkbox" name="agreed" value="Yes" required><span>I have read and agree to this Photography Agreement (version 2026-12-19), including the non-refundable retainer, the cancellation terms and the image-use terms.</span></label>
   <details class="why-fs" style="font-size:.9rem;color:var(--muted)"><summary style="cursor:pointer;font-weight:500">What happens when I click Sign?</summary>
-  <p style="margin:.5rem 0 0">Your signed agreement is sent to me through <strong>Formspree</strong>, a secure form service (HTTPS) that this website uses to deliver forms to my email. It sends your details from Schedule A, your initials and typed signatures, your choices above, the date and time, your time zone and browser, and a “fingerprint” of the exact contract text.</p>
+  <p style="margin:.5rem 0 0">Your signed agreement is sent to me through <strong>Formspree</strong>, a secure form service (HTTPS) that this website uses to deliver forms to my email. It sends your details from Schedule A, your initials and typed signatures, your choices above, the date and time, your time zone and browser, and a “fingerprint” of the exact contract text. A copy is also saved to my private Google Sheet, which sends you an email receipt from my Gmail.</p>
   <p style="margin:.5rem 0 0">This gives us both a dated record of what was signed, so the agreement can’t be changed later without it showing. I use it only for your booking. Nothing is used for marketing or sold. See my <a href="../privacy">privacy policy</a>.</p></details>
   <button class="btn" type="submit">Sign the agreement</button>
   <p id="esign-missing" aria-live="polite" style="margin:0;color:#b4544a;font-size:.9rem"></p>
@@ -389,6 +394,11 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='ligh
 // Prefill from the link, e.g. ?names=Jane%20Doe&partner=Sam%20Lee&date=2027-06-12&package=Collection%208&email=jane@example.com
 (function(){var form=document.getElementById('esign');if(!form)return;
 var q=new URLSearchParams(location.search);
+var GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/AKfycbxc6kzbxtT3VqwI4P4Ra2Jbyw5KV8B7s9T4L0Qz9J0jSDJlNb4J69QTLWkZ2yZ7Y1vmrQ/exec";
+// Tamper seal: Photographer's link tool signs these terms with a private secret. This page only carries the seal;
+// Photographer checks it with the link tool before countersigning.
+var SEAL=(q.get('seal')||'').trim(),SEAL_KEYS=['date','package','total','guests','locations','coverage','addons'];
+function sealedTerms(){return SEAL_KEYS.map(function(k){return k+'='+(q.get(k)||'').trim();}).join('\n');}
 function pre(n,v){var el=form.elements[n];if(el&&v)el.value=v;}
 pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));pre('phone',q.get('phone'));pre('mailing_address',q.get('address'));pre('emergency_contact',q.get('emergency'));
 var pk=q.get('package');if(pk){var sel=form.elements['package'];for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.toLowerCase().indexOf(pk.toLowerCase())===0){sel.selectedIndex=i;break;}}}
@@ -400,7 +410,7 @@ if(hid.length){form.querySelectorAll('.row').forEach(function(r){if(!Array.proto
   [['client_1_name','client_1_signature'],['client_2_name','client_2_signature']].forEach(function(a){var n=form.elements[a[0]];if(!n.value)return;
     var fs=n.closest('fieldset');fs.querySelector('legend').textContent=n.value;
     var l=form.elements[a[1]].closest('label');l.firstChild.textContent='Signature: type your full legal name, '+n.value;});
-  document.getElementById('edit-details').addEventListener('click',function(e){e.preventDefault();hid.forEach(function(x){x.hidden=false;});note.hidden=true;});}
+  document.getElementById('edit-details').addEventListener('click',function(e){e.preventDefault();hid.forEach(function(x){if(SEAL&&(x.contains(form.elements.wedding_date)||x.contains(form.elements['package'])))return;x.hidden=false;});note.hidden=true;});}
 function norm(v){return (v||'').trim().replace(/\s+/g,' ').toLowerCase();}
 // The contract text: sections 1 to 15, Schedule A and the signature section, with spacing normalized.
 var BASE_TEXT;function contractText(){if(BASE_TEXT)return BASE_TEXT;var out=[];document.querySelectorAll('main > section[id]').forEach(function(sec){if(sec.id!=='sign-online')out.push(sec.textContent);});return BASE_TEXT=out.join('\n').replace(/\s+/g,' ').trim();}
@@ -468,7 +478,7 @@ if(!TOTAL_OK&&!q.get('signed')){document.getElementById('no-price').hidden=false
 if(q.get('signed')&&q.get('sig1')){
   E.client_1_initials.value=q.get('ini1')||'';E.client_2_initials.value=q.get('ini2')||'';
   E.client_1_signature.value=q.get('sig1')||'';E.client_2_signature.value=q.get('sig2')||'';
-  E.sharing_choice.value=q.get('share')==='b'?'B. Share without names':q.get('share')==='a'?'A. Share freely':'';pre('phone',q.get('phone'));
+  E.sharing_choice.value=q.get('share')==='b'?'B. Share without names':q.get('share')==='a'?'A. Share freely':'';Array.prototype.forEach.call(E.sharing_choice,function(r){r.disabled=true;});pre('phone',q.get('phone'));
   fill();
   var tz=q.get('tz')||undefined,when;try{when=new Date(q.get('signed')).toLocaleString('en-US',{dateStyle:'long',timeStyle:'long',timeZone:tz});}catch(x){when=q.get('signed');}
   fillSigs(when,q.get('signed'),q.get('tz'),q.get('fp'));
@@ -491,7 +501,8 @@ function updateBtn(){if(!LINK_OK)return;check();var miss=[];
   Array.prototype.forEach.call(form.elements,function(el){if(!el.name||el.type==='hidden'||el.name==='_gotcha'||!el.willValidate)return;if(!el.checkValidity()){var n=NAMES[el.name]||el.name;if(el.value&&el.validity.customError)n+=' (must match the name exactly)';else if(el.value&&el.validity.typeMismatch)n+=' (check the format)';if(miss.indexOf(n)<0)miss.push(n);}});
   var b=form.querySelector('button[type=submit]');b.disabled=miss.length>0;b.style.opacity=miss.length?'.45':'';b.style.cursor=miss.length?'not-allowed':'';
   document.getElementById('esign-missing').textContent=miss.length?'To sign, please fill in: '+miss.join(', ')+'.':'';}
-['input','change'].forEach(function(ev){form.addEventListener(ev,updateBtn);document.getElementById('schedule').addEventListener(ev,updateBtn);});
+['input','change'].forEach(function(ev){form.addEventListener(ev,updateBtn);document.getElementById('schedule').addEventListener(ev,updateBtn);document.getElementById('s11').addEventListener(ev,updateBtn);});
+document.getElementById('s11').addEventListener('change',fill);
 updateBtn();
 form.addEventListener('submit',function(e){
   e.preventDefault();if(!LINK_OK){return;}if(Date.now()-LOADED_AT<20000){document.getElementById('esign-status').textContent='Please take a moment to read the agreement before signing.';return;}if(!TOTAL_OK){document.getElementById('no-price').scrollIntoView({block:'center'});return;}check();if(!form.reportValidity())return;
@@ -511,13 +522,17 @@ form.addEventListener('submit',function(e){
     [['names','client_1_name'],['partner','client_2_name'],['email','email'],['partner_email','client_2_email'],['phone','phone'],['address','mailing_address'],['emergency','emergency_contact'],['date','wedding_date'],['package','package'],
      ['ini1','client_1_initials'],['ini2','client_2_initials'],['sig1','client_1_signature'],['sig2','client_2_signature'],['signed','signed_at'],['tz','time_zone']].forEach(function(a){var v=(E[a[1]].value||'').trim();if(v)L.set(a[0],v);});
     ['total','guests','locations','coverage','addons'].forEach(function(k){if(Q[k])L.set(k,Q[k]);});
-    if(E.sharing_choice.value)L.set('share',E.sharing_choice.value.charAt(0).toLowerCase());L.set('fp',h);
+    if(E.sharing_choice.value)L.set('share',E.sharing_choice.value.charAt(0).toLowerCase());
+    if(SEAL){SEAL_KEYS.forEach(function(k){var v=q.get(k);if(v)L.set(k,v);else L.delete(k);});L.set('seal',SEAL);}
+    E.seal.value=SEAL||'none';E.sealed_terms.value=SEAL?sealedTerms():'';L.set('fp',h);
     E.signed_copy_link.value='https://chromaglow.studio/agreement/photography-agreement?'+L.toString();
     var f=new FormData(form);
     var who=[f.get('client_1_name'),f.get('client_2_name')].filter(Boolean).join(' & ');
     f.set('_subject','Signed agreement: '+who+' ('+f.get('wedding_date')+')');
     return fetch(form.action,{method:'POST',body:f,headers:{'Accept':'application/json'}}).then(function(r){
       if(r.ok){var d=document.getElementById('esign-done');
+        // Also save a copy to Photographer's private Google Sheet, which emails the couple a receipt.
+        try{var g=new FormData(form);g.set('action','contract');fetch(GOOGLE_SCRIPT_URL,{method:'POST',body:g}).catch(function(){});}catch(x){}
         var p=(f.get('wedding_date')||'').split('-'),wd=p.length===3?new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{dateStyle:'long'}):'';
         var vals={signers:who,signed_at_local:f.get('signed_at_local'),wedding_date:wd,package:f.get('package'),email:f.get('email'),hash_short:h.slice(0,16)};
         d.querySelectorAll('[data-f]').forEach(function(x){x.textContent=vals[x.getAttribute('data-f')]||'';});
