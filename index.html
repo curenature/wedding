@@ -101,7 +101,7 @@ section{padding:4.5rem 0;border-top:1px solid var(--line)}
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
 .about p{color:var(--muted);max-width:58ch}
 form{display:grid;gap:1rem;max-width:560px;margin-top:2rem}
-label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}label[hidden]{display:none}label small{font-weight:400;color:var(--muted)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:4px;padding:.75rem}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
@@ -287,6 +287,8 @@ input,select,textarea{font-size:max(16px,1rem)}
         <label>Venue or city<input name="venue"></label>
       </div>
       <label>Package<select name="package"><option>Not sure yet</option><option>Collection 6 (6 hours)</option><option>Collection 8 (8 hours)</option><option>Collection 10 (10 hours)</option><option>Ceremony Coverage (2 hours)</option><option>Elopement 2 (2 hours)</option><option>Elopement 3 (3 hours)</option><option>Elopement 4 (4 hours)</option><option value="Engagement Session (1 hour)">Engagement Session only (1 hour)</option></select></label>
+      <label><span>How did you find me? <small>(optional)</small></span><select name="heard"><option value="">Choose one</option><option>Google search</option><option>My venue</option><option>A friend or past couple</option><option>Instagram</option><option>Another vendor</option><option>Other</option></select></label>
+      <label id="thank" hidden><span>Who can I thank? <small>(optional)</small></span><input name="referred_by" autocomplete="off" maxlength="120" disabled></label>
       <label>Anything else I should know?<textarea name="message" rows="4"></textarea></label>
       <button class="btn" type="submit">Check my date</button>
       <p class="trust">No obligation. I’ll reply with availability and a custom quote.</p>
@@ -326,6 +328,10 @@ var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc6kzbxtT3VqwI
 (function(){var d=document.querySelector('#inquiry [name=date]');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 d.addEventListener('input',function(){d.setCustomValidity(d.value&&d.value<d.min?'Please choose a date in the future.':'')});})();
 (function(){var p=new URLSearchParams(location.search).get('package');var s=document.querySelector('#inquiry [name=package]');if(p!=='engagement'||!s)return;s.value='Engagement Session (1 hour)';})();
+// "Who can I thank?" shows only when they pick "A friend or past couple".
+(function(){var form=document.getElementById('inquiry'),h=form.querySelector('[name=heard]'),w=document.getElementById('thank');
+function sync(){var on=h.value==='A friend or past couple';w.hidden=!on;w.querySelector('input').disabled=!on;}
+h.addEventListener('change',sync);form.addEventListener('reset',function(){setTimeout(sync,0);});sync();})();
 var INQ_STARTED=0;document.getElementById('inquiry').addEventListener('focusin',function(){if(!INQ_STARTED)INQ_STARTED=Date.now();});
 document.getElementById('inquiry').addEventListener('submit',function(e){
   e.preventDefault();
@@ -345,6 +351,10 @@ document.getElementById('inquiry').addEventListener('submit',function(e){
   }
   if(!GOOGLE_SCRIPT_URL){formspree();return;}
   var g=new URLSearchParams();f.forEach(function(v,k){if(k.charAt(0)!=='_'&&v)g.set(k,v);});g.set('action','inquiry');
+  // The Google script keeps only the fields it knows, so how they found you goes at the end of their message.
+  if(g.get('heard')){var by=(g.get('referred_by')||'').trim();
+    g.set('message',((g.get('message')||'').trim()+'\n\nHow they found you: '+g.get('heard')+(by?'\nWho to thank: '+by:'')).trim());}
+  g.delete('heard');g.delete('referred_by');
   fetch(GOOGLE_SCRIPT_URL,{method:'POST',body:g}).then(function(r){return r.json();}).then(function(j){
     if(j&&j.ok){thanks();btn.disabled=false;}else{f.set('google_sync','Not saved to your sheet ('+((j&&j.error)||'no answer')+')');formspree();}
   }).catch(function(){f.set('google_sync','Not saved to your sheet (Google not reachable)');formspree();});

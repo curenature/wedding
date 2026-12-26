@@ -133,6 +133,7 @@ legend{font-weight:500;font-size:.95rem;padding:0;margin-bottom:.35rem}
 /* step 3: form */
 form{display:grid;gap:1rem;max-width:520px}
 label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+label[hidden]{display:none}
 label small{font-weight:400;color:var(--muted)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:6px;padding:.7rem}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -427,7 +428,7 @@ var FIELDS={
   second:function(){return '<label class="check"><input type="checkbox" name="second_photographer" value="Interested"><span>We’d like to talk about adding a second photographer ($75 per hour of coverage)</span></label>'},
   style:function(){return '<fieldset><legend>Which look do you love? <small style="font-weight:400;color:var(--muted)">(<a href="../guides/moody-vs-light-and-airy-wedding-photography" target="_blank" rel="noopener">see the difference</a>)</small></legend><div class="chips">'+["Moody","Light and airy","Somewhere in between","Not sure yet"].map(function(v,i){return '<label><input type="radio" name="style" value="'+v+'"'+(i===3?" checked":"")+'>'+v+'</label>'}).join("")+'</div></fieldset>'},
   guests:function(){return '<label data-label="Guests"><span>Rough guest count <small>(optional)</small></span><input type="number" name="guests" min="1" max="1000" inputmode="numeric" style="max-width:10rem"></label>'},
-  heard:function(){return '<label data-label="How did you find me">How did you find me?<select name="heard"><option value="">Choose one</option><option>Google search</option><option>Bellagala</option><option>My venue</option><option>A friend or past couple</option><option>Instagram</option><option>Another vendor</option><option>Other</option></select></label>'},
+  heard:function(){return '<label data-label="How did you find me">How did you find me?<select name="heard"><option value="">Choose one</option><option>Google search</option><option>Bellagala</option><option>My venue</option><option>A friend or past couple</option><option>Instagram</option><option>Another vendor</option><option>Other</option></select></label><label id="thank" data-label="Who can I thank" hidden><span>Who can I thank? <small>(optional)</small></span><input name="referred_by" autocomplete="off" maxlength="120" disabled></label>'},
   meet_how:function(){return '<fieldset><legend>How would you like to meet?</legend><div class="chips"><label><input type="radio" name="meet_how" value="Coffee in person" checked>Coffee in person</label><label><input type="radio" name="meet_how" value="Phone call">Phone call</label></div></fieldset>'},
   spot:function(){return '<label data-label="Session location">Where would you like your session?<select name="session_location" required>'+CONFIG.sessionSpots.map(function(c){return "<option>"+esc(c)+"</option>"}).join("")+'</select></label>'},
   outfits:function(){return '<fieldset><legend>Outfits</legend><div class="chips"><label><input type="radio" name="outfits" value="One outfit" checked>One outfit</label><label><input type="radio" name="outfits" value="Two outfits">Two outfits</label></div></fieldset>'},
@@ -436,6 +437,11 @@ var FIELDS={
 function renderFields(t){
   $("fields").innerHTML=t.fields.map(function(f){var req=f.slice(-1)==="*";f=f.replace("*","");return FIELDS[f](req)}).join("");
 }
+/* "Who can I thank?" shows only when they pick "A friend or past couple" */
+function syncThank(){var h=document.querySelector("#fields [name=heard]"),w=$("thank");if(!h||!w)return;
+  var on=h.value==="A friend or past couple";w.hidden=!on;w.querySelector("input").disabled=!on}
+$("fields").addEventListener("change",function(e){if(e.target.name==="heard")syncThank()});
+$("book").addEventListener("reset",function(){setTimeout(syncThank,0)});
 
 /* ---------- side panel ---------- */
 var ICON={clock:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',sun:'<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4.5 8l2 2M19.5 8l-2 2M2 18h20"/>'};
