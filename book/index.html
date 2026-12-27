@@ -159,6 +159,12 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}.howto h2{font-size:1.7rem}}
 
+.know{padding:0 0 1rem}.know h2{font:400 2rem/1.15 var(--serif);margin:0 0 1.25rem}
+.know3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.know3 h3{font:400 1.4rem/1.2 var(--serif);margin:0 0 .35rem}.know p{margin:0;color:var(--muted)}
+.know .know-ph{margin-top:3rem}.know .know-p{max-width:56ch;margin-bottom:1.25rem}
+.know figure{margin:0}.know figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px}.know figcaption{margin-top:.5rem;font-size:.92rem;color:var(--muted)}
+@media (max-width:640px){.know h2{font-size:1.7rem}.know-t{grid-template-columns:1fr}.know-g{gap:.6rem}.know-g figcaption{font-size:.8rem;line-height:1.4}}
 .hint{margin:-.25rem 0 .75rem;font-size:.85rem;color:var(--muted)}.hint b{color:var(--ink)}
 footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @media (max-width:860px){.card{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.pick{grid-template-columns:1fr}.slots{max-height:none}}
@@ -244,6 +250,22 @@ footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </main>
 
+<section class="know" aria-labelledby="h-know">
+  <h2 id="h-know">What you’ll know after our first call</h2>
+  <ul class="know3 know-t">
+    <li><h3>If I’m free on your date</h3><p>If I’m already booked, I’ll tell you right away so you can keep looking.</p></li>
+    <li><h3>How many hours you need</h3><p>We’ll go through your day, from getting ready to the dancing. That helps whoever you choose.</p></li>
+    <li><h3>What it will cost</h3><p>You’ll get a custom quote for your day. You can see all my prices on the <a href="../packages/">packages page</a>.</p></li>
+  </ul>
+  <h2 class="know-ph">Weddings I’ve photographed</h2>
+  <p class="know-p">I’ve photographed about 500 weddings since 2007. Ask me for a full gallery, so you can see how a whole day looks.</p>
+  <div class="know3 know-g">
+    <figure><img src="../venues/img/van-dusen-mansion-minneapolis/van-dusen-mansion-minneapolis-14-portrait.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Two women spreading out the bride’s long train under a crystal chandelier at the Van Dusen Mansion in Minneapolis"><figcaption>Van Dusen Mansion, Minneapolis</figcaption></figure>
+    <figure><img src="../venues/img/st-paul-college-club/st-paul-college-club-33-portrait.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Smiling bride walking down the aisle between her parents at a garden ceremony at the St. Paul College Club"><figcaption>St. Paul College Club</figcaption></figure>
+    <figure><img src="../venues/img/lumber-exchange-event-center-minneapolis/lumber-exchange-event-center-minneapolis-01-portrait.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Couple’s first dance under chandeliers as guests watch at the Lumber Exchange Event Center in Minneapolis"><figcaption>Lumber Exchange, Minneapolis</figcaption></figure>
+  </div>
+</section>
+
 <section class="howto" id="how" aria-labelledby="h-how">
   <h2 id="h-how">How booking works</h2>
   <ol class="steps">
@@ -252,6 +274,7 @@ footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <li><b>Add your details</b>Your names and email, plus a few details like your wedding date and venue, so I can come prepared.</li>
     <li><b>You’re scheduled</b>Add the meeting to your calendar on the last screen. I’ll also email you to confirm, with a Google Meet link for video calls.</li>
   </ol>
+  <p style="margin:1.25rem 0 0;color:var(--muted);max-width:62ch">After a first call, take your time. If it feels right, you sign the <a href="../agreement/">contract</a> and pay a retainer to hold your date.</p>
 
   <h3>Questions</h3>
   <div class="faq">
