@@ -296,7 +296,7 @@ a{text-decoration:none}
 <p class="fine" id="sign-hint">Sign using the <a href="#sign-online">form below</a>. Your typed signatures, names and the signing date appear here once you sign. I countersign by replying to your confirmation email.</p></section>
 <section id="sign-online" class="esign"><h2>Sign online</h2>
 <div id="esign-box" class="noprint">
-<p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. Each partner types their own name and initials. We recommend that both of you sign. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and the retainer payment.</p>
+<p style="color:var(--muted)">Read the whole agreement above, then fill in this form to sign it electronically. Each partner types their own name and initials. We recommend that both of you sign. After you sign, you’ll send me a short confirmation from your own email, and I’ll reply to confirm your booking and <span data-pay="how">the retainer payment</span>.</p>
 <p class="note" id="need-link" hidden>Online signing works only through your <strong>personal agreement link</strong>, which I email you when you’re ready to book. To get yours, send the <a href="../#inquire">Check Your Date</a> form or email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
 <form id="esign" action="" data-action="https://formspree.io/f/mbgydawq" method="POST">
   <p class="blocked" id="no-price" hidden><strong>This agreement can’t be signed yet because the price is missing.</strong> Please ask me for your personal agreement link at <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
@@ -375,7 +375,7 @@ a{text-decoration:none}
 <p><strong>If neither button opens your email:</strong> click <strong>Copy message</strong> below, then write a new email to hello@chromaglow.studio from <strong data-f="email"></strong>, paste the message, attach your signed PDF and send it. It includes your contract fingerprint, which links your email to the exact agreement you signed.</p>
 <textarea id="esign-msg" class="noprint" readonly rows="9" style="width:100%;font:inherit;font-size:.9rem;margin-top:.5rem"></textarea>
 <p class="noprint" style="margin-top:.5rem"><button class="btn ghost" type="button" id="esign-copy">Copy message</button> <span id="esign-copied" role="status" style="color:var(--muted)"></span></p>
-<p>I’ll reply within one business day with your booking details and the retainer invoice.</p>
+<p>I’ll reply within one business day with your booking details and <span data-pay="doc">the retainer invoice</span>.</p>
 </div>
 </section>
 <section class="noprint"><h2>Questions?</h2><p>Email <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a> and I’ll be happy to walk you through any part of it. See the <a href="./">client agreement</a> page for a short summary.</p></section>
@@ -403,6 +403,8 @@ var GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/AKfycbxc6kzbxtT3VqwI4P
 // Tamper seal: Photographer's link tool signs these terms with a private secret. This page only carries the seal;
 // Photographer checks it with the link tool before countersigning.
 var SEAL=(q.get('seal')||'').trim(),SEAL_KEYS=['date','package','total','guests','locations','coverage','addons'];
+// A payment that arrived before signing (paid=1260&paid_on=2026-12-20) is part of the seal too, only when the link has one.
+if((q.get('paid')||'').trim()||(q.get('paid_on')||'').trim())SEAL_KEYS=SEAL_KEYS.concat(['paid','paid_on']);
 function sealedTerms(){return SEAL_KEYS.map(function(k){return k+'='+(q.get(k)||'').trim();}).join('\n');}
 function pre(n,v){var el=form.elements[n];if(el&&v)el.value=v;}
 pre('client_1_name',q.get('names')||q.get('name'));pre('client_2_name',q.get('partner'));pre('email',q.get('email'));pre('client_2_email',q.get('partner_email'));pre('wedding_date',q.get('date'));pre('phone',q.get('phone'));pre('mailing_address',q.get('address'));pre('emergency_contact',q.get('emergency'));
@@ -438,13 +440,21 @@ function fill(){
   var contact=[vv('email'),vv('client_2_email'),vv('phone')].filter(Boolean).join(' · ');
   var tot=parseFloat(Q.total.replace(/[$,\s]/g,'')),ret='',bal='',due='';
   if(tot>0&&pct){ret=money(Math.round(tot*pct)/100);bal=money(Math.round(tot*(100-pct))/100);}
+  // Money that already arrived counts toward the retainer and the total.
+  var std=tot>0&&pct?Math.round(tot*pct)/100:0,got=SEAL?Math.min(parseFloat((q.get('paid')||'').replace(/[$,\s]/g,''))||0,tot||0):0,retLine=ret?(eng?'Full fee, $'+ret:pct+'% = $'+ret):'';
+  if(got>0&&std){var on=fmtDate(q.get('paid_on')||''),was='already paid'+(on?' (received '+on+')':'');
+    if(got>=tot)retLine='$'+money(got)+', the full fee, '+was;
+    else if(got>=std)retLine=(got===std?pct+'% = ':'')+'$'+money(got)+', '+was;
+    else retLine+=': $'+money(got)+' '+was+', $'+money(Math.round((std-got)*100)/100)+' due at signing';
+    bal=money(Math.round((tot-Math.max(got,std))*100)/100);
+    var rs=document.querySelector('#schedule [data-k="retainer_line"]').closest('dd').previousElementSibling;rs.textContent=got>=std?'Retainer':'Retainer, rest due at signing';}
   if(E.wedding_date.value&&type&&!eng){var p=E.wedding_date.value.split('-'),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-days);due=d.toLocaleDateString('en-US',{dateStyle:'long'});}
   var v={names:names,contact:contact,address:vv('mailing_address'),emergency:vv('emergency_contact')||((MOVED.emergency_contact&&!FINAL)?'':'Not provided'),event_type:type,package:vv('package'),event_date:fmtDate(vv('wedding_date')),
-    guests:Q.guests||'To be confirmed',locations:Q.locations||'To be confirmed in your wedding-day timeline',coverage:Q.coverage||'To be confirmed in your wedding-day timeline',addons:Q.addons||'None',total:tot>0?'$'+money(tot):'',retainer_line:ret?(eng?'Full fee, $'+ret:pct+'% = $'+ret):'',balance_line:eng&&ret?'None (paid in full at signing)':bal?'$'+bal+(due?' due by '+due:''):'',
+    guests:Q.guests||'To be confirmed',locations:Q.locations||'To be confirmed in your wedding-day timeline',coverage:Q.coverage||'To be confirmed in your wedding-day timeline',addons:Q.addons||'None',total:tot>0?'$'+money(tot):'',retainer_line:retLine,balance_line:got>0&&got>=tot?'None (paid in full)':eng&&ret?'None (paid in full at signing)':bal?'$'+bal+(due?' due by '+due:''):'',
     sharing:E.sharing_choice.value||''};
   Object.keys(v).forEach(function(k){setK(k,v[k]);});
   ['emergency','guests','locations','coverage','addons'].forEach(function(k){var x=document.querySelector('#schedule [data-k="'+k+'"]');if(!x)return;var dd=x.closest('dd'),dt=dd.previousElementSibling;dd.hidden=dt.hidden=!v[k]&&!(k==='emergency'&&MOVED.emergency_contact&&!FINAL);});
-  E.total_fee.value=v.total;E.retainer.value=ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=due;
+  E.total_fee.value=v.total;E.retainer.value=got>0?retLine:ret?pct+'% = $'+ret:'';E.balance.value=bal;E.balance_due.value=got>0&&got>=tot?'':due;
   E.guests.value=Q.guests;E.locations.value=Q.locations;E.coverage.value=Q.coverage;E.addons.value=v.addons;
 }
 function fillSigs(when,iso,tz,fp){
@@ -472,6 +482,7 @@ if(!q.get('signed')){
   document.getElementById('schedule').addEventListener('input',fill);document.getElementById('schedule').addEventListener('change',fill);
 }
 form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
+if(SEAL&&parseFloat(q.get('paid'))>0){document.querySelector('[data-pay="how"]').textContent='the payment I already received';document.querySelector('[data-pay="doc"]').textContent='your payment, already counted';}
 var TOTAL_OK=parseFloat((Q.total||'').replace(/[$,\s]/g,''))>0;
 // Spam protection: signing works only from a personal link (names, email, date, package and price), and only with JavaScript on.
 var LINK_OK=TOTAL_OK&&!!(q.get('names')&&q.get('email')&&q.get('date')&&q.get('package'));
