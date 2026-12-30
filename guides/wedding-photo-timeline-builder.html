@@ -229,7 +229,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:500;font-size:
   <div class="sky" id="sky" role="img"></div>
   <div id="notes"></div>
   <ol class="day" id="day"></ol>
-  <div class="acts"><button type="button" class="btn" id="pdf">Get the PDF</button><button type="button" class="ghost" id="copy">Copy timeline</button><button type="button" class="ghost site-only" id="share">Copy link to this plan</button><span id="act-status" role="status"></span></div>
+  <div class="acts"><button type="button" class="btn" id="pdf">Get the PDF</button><button type="button" class="ghost" id="pic" hidden>Share as picture</button><button type="button" class="ghost" id="copy">Copy timeline</button><button type="button" class="ghost site-only" id="share">Copy link to this plan</button><span id="act-status" role="status"></span></div>
   <p class="rev" style="margin-top:1.25rem">This builder is free to use, whoever your photographer is. If you book a <a href="../packages/">wedding collection</a> with me, I’ll go through your timeline and your <a href="family-photo-list-template">family photo list</a> with you before the day.</p>
 </section>
 </div>
@@ -635,6 +635,11 @@ async function makePdf(){
   const x0=len;w('xref\n0 8\n0000000000 65535 f \n'+at.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 8/Root 1 0 R/Info 7 0 R>>\nstartxref\n'+x0+'\n%%EOF');
   return new Blob(out,{type:'application/pdf'});
 }
+// Phones open the share menu, so the button says so
+try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]}))$('pdf').textContent='Share or save PDF'}catch(e){}
+// Google Voice and some phones can't open a PDF sent by text, so phones can also send it as a picture
+try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]})){const b=$('pic');b.hidden=false;b.onclick=async()=>{b.disabled=true;say('Making your picture…');
+  try{const C=[(await drawPlan()).c],files=await Promise.all(C.map(async(c,i)=>new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],pdfName().replace('.pdf','')+(C.length>1?'-'+(i+1):'')+'.jpg',{type:'image/jpeg'})));await navigator.share({files});say('')}catch(e){say(e.name==='AbortError'?'':'The picture wasn’t shared. Please try the PDF.')}b.disabled=false}}}catch(e){}
 $('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;say('Making your PDF…');
   try{await savePdf(await makePdf(),pdfName())}catch(e){say('The PDF wasn’t saved. Please try again.')}b.disabled=false};
 let began=0;$('inquiry').addEventListener('focusin',()=>{began=began||Date.now()});

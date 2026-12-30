@@ -182,7 +182,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 <div class="fam-main">
   <div class="fam-sum"><p class="fam-tot" id="f-tot" role="status"></p><p id="f-more"></p></div>
   <div id="f-list"></div>
-  <div class="fam-acts"><button class="btn" type="button" id="f-pdf">Save as PDF</button><button class="fam-ghost" type="button" id="f-copy">Copy as text</button><button class="fam-ghost" type="button" id="f-clear">Start over</button><span id="f-status" role="status"></span></div>
+  <div class="fam-acts"><button class="btn" type="button" id="f-pdf">Save as PDF</button><button class="fam-ghost" type="button" id="f-pic" hidden>Share as picture</button><button class="fam-ghost" type="button" id="f-copy">Copy as text</button><button class="fam-ghost" type="button" id="f-clear">Start over</button><span id="f-status" role="status"></span></div>
   <p class="fam-rev">This list is free to use, whoever your photographer is. If you book a <a href="../packages/">wedding collection</a> with me, I’ll go through your list and your timeline with you before the day. Already booked? Email your PDF to <a href="mailto:hello@chromaglow.studio">hello@chromaglow.studio</a>.</p>
   <p class="fine" style="margin-top:.75rem">Your list is saved only in this browser. I don’t see it unless you send it to me.</p>
 </div>
@@ -406,6 +406,11 @@ async function savePdf(blob,name){
 }
 $('f-pdf').onclick=async()=>{const b=$('f-pdf');if(!picked().length){say('Tick at least one grouping first');return}b.disabled=true;say('Making your PDF…');
   try{await savePdf(await makePdf(),(demo?'example-':'')+'family-photo-list'+(S.date?'-'+S.date:'')+'.pdf')}catch(e){say('The PDF wasn’t saved. Please try again.')}b.disabled=false};
+// Phones open the share menu, so the button says so
+try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]}))$('f-pdf').textContent='Share or save PDF'}catch(e){}
+// Google Voice and some phones can't open a PDF sent by text, so phones can also send it as a picture
+try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]})){const b=$('f-pic');b.hidden=false;b.onclick=async()=>{if(!picked().length){say('Tick at least one grouping first');return}b.disabled=true;say('Making your picture…');
+  try{const C=(await pages()).map(p=>p.c),files=await Promise.all(C.map(async(c,i)=>new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],(demo?'example-':'')+'family-photo-list'+(S.date?'-'+S.date:'')+(C.length>1?'-'+(i+1):'')+'.jpg',{type:'image/jpeg'})));await navigator.share({files});say('')}catch(e){say(e.name==='AbortError'?'':'The picture wasn’t shared. Please try the PDF.')}b.disabled=false}}}catch(e){}
 fill();$('fam').hidden=false;table.closest('.cmp').remove();
 })();
 </script>
