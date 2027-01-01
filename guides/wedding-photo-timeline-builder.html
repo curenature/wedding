@@ -577,6 +577,8 @@ readLink();render();addEventListener('hashchange',()=>{if(location.hash.includes
 // ---- One-page PDF: drawn with the site's own fonts, with a hidden text layer so it can be searched and copied ----
 const pdfName=()=>'wedding-photo-timeline-'+opts.date+'.pdf';
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+// QR code for https://chromaglow.studio/guides/wedding-photo-timeline-builder, one number per row. A new address needs a new code.
+const QR='3x1s58f 20huiwx 2v8ibfh 2vqehct 2vcufkt 20m74g1 3xbl6yn 8vabk 3vr6eui 3bybqyv 27fj26y 38a23us 299ejlk 25p2m9v 1ea9jgi e4aw9w 3jvkm2a 38584p7 1n1oozu w2rpp0 yhzc4y 2z3q05n 2ye532y 2hval3w 2xlzd2p b5q8l 3xdu8gq 20634f3 2vq32lv 2vkcipf 2vr8kas 20j2vcs 3xh0puy'.split(' ').map(v=>parseInt(v,36).toString(2).padStart(33,'0'));
 async function drawPlan(){
   const p=cur,o=opts,v=venueName(),W=1700,H=2200,M=130,c=document.createElement('canvas'),x=c.getContext('2d'),T=[];c.width=W;c.height=H;
   const SER='"Instrument Serif",Georgia,serif',SAN='"Figtree",system-ui,sans-serif',INK='#1b2523',MUT='#56625e';
@@ -599,7 +601,7 @@ async function drawPlan(){
   [[p.C,'Ceremony',p.sun.set],[p.sun.set,'Sunset',p.C-1]].forEach(k=>{const X=px(k[0]);x.fillStyle='#fff';x.fillRect(X-2,by,4,bh);put(k[1],X,by-14,26,SAN,INK,{w:600,right:X>W-M-150||(near&&k[0]<=k[2]&&X>M+140),max:400})});
   const step=b-a>600?180:120;for(let m=up(a,step);m<=b;m+=step){const X=px(m);if(X<M+40||X>W-M-40)continue;const t=clock(m).replace(':00','');x.font='400 24px '+SAN;put(t,X-x.measureText(t).width/2,by+bh+34,24,SAN,MUT)}
   // Schedule
-  const top=560,bottom=H-190,n=p.rows.length,rh=Math.min(128,(bottom-top-70)/n);let y=top;
+  const top=560,bottom=H-320,n=p.rows.length,rh=Math.min(128,(bottom-top-70)/n);let y=top;
   p.rows.forEach(r=>{const w=words(r,p,o),dark=r.golden?INK:MUT;
     if(r.golden){x.fillStyle='#dfa874';x.fillRect(M+232,y,W-2*M-232,rh-10)}
     x.fillStyle=skyColor(r.alt);x.fillRect(M+200,y,14,rh);
@@ -612,13 +614,16 @@ async function drawPlan(){
   put(clock(p.end),M,y+42,31,SAN,INK,{w:600});put('Photography ends',M+254,y+42,44,SER,INK);
   put(span(p.total)+' in total',W-M,y+42,25,SAN,INK,{right:true,max:460});
   // Footer
-  x.fillStyle='#c9d0ca';x.fillRect(M,H-150,W-2*M,2);
-  put('A starting point. Times may shift for your venue, travel and family.',M,H-104,25,SAN,MUT);
-  put('Made with the timeline builder at chromaglow.studio · Andrew Parfenov · hello@chromaglow.studio · (612) 504-2090',M,H-66,25,SAN,INK);
-  return {c,T,W,H};
+  x.fillStyle='#c9d0ca';x.fillRect(M,H-290,W-2*M,2);
+  put('A starting point. Times may shift for your venue, travel and family.',M,H-152,25,SAN,MUT);
+  put('Made with the timeline builder at chromaglow.studio',M,H-111,25,SAN,INK);
+  put('Andrew Parfenov · hello@chromaglow.studio · (612) 504-2090',M,H-70,25,SAN,INK);
+  const qx=W-M-214,qy=H-266,qt='Make your own timeline';x.fillStyle=INK;QR.forEach((r,i)=>[...r].forEach((b,j)=>{if(b==='1')x.fillRect(qx+j*5,qy+i*5,5,5)}));
+  x.font='600 24px '+SAN;put(qt,qx+82.5-x.measureText(qt).width/2,H-70,24,SAN,INK,{w:600});
+  return {c,T,W,H,link:[qx,qy,qx+165,qy+165]};
 }
 async function makePdf(){
-  const {c,T,W,H}=await drawPlan(),k=612/W,enc=new TextEncoder();
+  const {c,T,W,H,link:L}=await drawPlan(),k=612/W,enc=new TextEncoder();
   const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)).then(b=>b.arrayBuffer()).then(b=>new Uint8Array(b));
   const odd={'’':146,'‘':145,'“':147,'”':148,'–':150,'—':151,'…':133};
   const hex=t=>'<'+Array.from(t).map(ch=>{const n=odd[ch]||ch.codePointAt(0);return (n<256?n:63).toString(16).padStart(2,'0')}).join('')+'>';
@@ -627,7 +632,7 @@ async function makePdf(){
   const obj=(i,d)=>{at[i]=len;w(i+' 0 obj\n');[].concat(d).forEach(w);w('\nendobj\n')};
   w('%PDF-1.4\n');w(new Uint8Array([37,226,227,207,211,10]));
   obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(en-US)/ViewerPreferences<</DisplayDocTitle true>>>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
-  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F 5 0 R>>/XObject<</Im 6 0 R>>>>/Contents 4 0 R>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F 5 0 R>>/XObject<</Im 6 0 R>>>>/Contents 4 0 R/Annots[<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect['+[L[0]*k,792-L[3]*k,L[2]*k,792-L[1]*k].map(n=>n.toFixed(2)).join(' ')+']/A<</S/URI/URI(https://chromaglow.studio/guides/wedding-photo-timeline-builder)>>>>]>>');
   obj(4,'<</Length '+txt.length+'>>\nstream\n'+txt+'\nendstream');
   obj(5,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');
   obj(6,['<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n',jpg,'\nendstream']);
