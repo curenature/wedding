@@ -137,6 +137,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 @media (max-width:640px){.why-cmp table{min-width:0}.why-cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.why-cmp tr,.why-cmp th,.why-cmp td{display:block}.why-cmp tr{background:var(--surface);border-radius:4px;padding:1rem 1.1rem;margin-bottom:1rem}.why-cmp th,.why-cmp td{padding:.35rem 0;border:0}.why-cmp tbody th{white-space:normal;font-family:var(--serif);font-weight:400;font-size:1.4rem}.why-cmp td::before{content:attr(data-label);display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}}
 .msg-me{position:fixed;right:1.25rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font:600 .95rem/1 var(--sans);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s ease,background .15s ease}.msg-me:hover{background:var(--sage);color:#fff;transform:translateY(-2px)}.msg-me svg{width:1.15rem;height:1.15rem;flex:none}.msg-me .mm-num{font-weight:400;color:var(--muted)}.msg-me:hover .mm-num{color:inherit}@media (max-width:760px){body{padding-bottom:4.5rem}.msg-me{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));padding:.8rem 1rem}.msg-me .mm-num{display:none}.sticky~.msg-me{bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}}@media (prefers-reduced-motion:reduce){.msg-me{transition:none}.msg-me:hover{transform:none}}@media print{.msg-me{display:none}}
 /*narrow-nav*/@media (min-width:761px) and (max-width:52em){nav{gap:.6rem;font-size:max(.8rem,13px)}.theme-btn{flex:none;margin-right:.6rem}}
+.ghost{font:600 .95rem/1.35 var(--sans);color:var(--ink);background:none;border:1px solid var(--muted);border-radius:22px;padding:.6rem 1.1rem;min-height:44px;cursor:pointer}.ghost:hover{background:var(--surface)}.save-pdf{margin:1.25rem 0 0}.save-pdf span{margin-left:.6rem;color:var(--muted);font-size:.95rem}
 </style></head>
 <body><div class="wrap">
 <header><a class="logo" href="../"><img class="lg-dark" src="../logo.svg" width="168" height="168" alt="ChromaGlow Studio"><img class="lg-light" src="../logo-light.svg" width="168" height="168" alt="ChromaGlow Studio"></a><button class="theme-btn" type="button" aria-label="Switch to light theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
@@ -150,6 +151,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 <p class="lead">Twin Cities wedding collections are $3,800 for 6 hours, $4,200 for 8 hours and $4,800 for 10 hours. Elopements start at $1,600 for 2 hours, and a standalone engagement session is $500. Every wedding collection includes an engagement session, a timeline walkthrough and about 700 high-res images with a print release.</p>
 <p style="margin-top:1.5rem"><a class="btn" href="../#inquire">Check Your Date</a> <a class="book-alt" href="../book/">or book a free call</a></p>
 <p class="trust">Replies within 1 business day • Dates book 9–12 months ahead</p>
+<p class="save-pdf" id="p-save" hidden><button type="button" class="ghost" id="p-pdf">Save packages as PDF</button> <span id="p-status" role="status"></span></p>
 </section>
 
 <section id="collections"><h2>Wedding collections</h2>
@@ -264,5 +266,104 @@ document.addEventListener("click",function(e){if(!e.target.closest(".dd"))close(
 var l=a.querySelector("span"),t0=l.textContent,n="(612) 504-2090",tm;a.title="Click to copy my number";
 a.addEventListener("click",function(e){e.preventDefault();function done(m){l.textContent=m;clearTimeout(tm);tm=setTimeout(function(){l.textContent=t0},2500)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(function(){done("Number copied")},function(){done("Text me at")})}else{done("Text me at")}});})();
+</script>
+<script>
+(function(){
+// "Save packages as PDF". The names, prices and lists are read from this page, so the PDF always matches it. Nothing is saved or sent.
+const $=i=>document.getElementById(i),btn=$('p-pdf');if(!btn)return;
+const say=m=>{const s=$('p-status');s.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>s.textContent='',5000)};
+const text=e=>e.textContent.replace(/\s+/g,' ').trim(),all=(e,q)=>[...e.querySelectorAll(q)].map(text);
+const card=e=>({name:text(e.querySelector('h3')),price:e.querySelector('.price')?text(e.querySelector('.price')):'',best:!!e.querySelector('.badge'),list:all(e,'li'),notes:all(e,'p')});
+const SITE='https://chromaglow.studio/',W=1700,H=2200,M=130,SER='"Instrument Serif",Georgia,serif',SAN='"Figtree",system-ui,sans-serif',INK='#1b2523',MUT='#56625e',SAGE='#8fa396',SOFT='#e8ebe6',LINE='#c9d0ca';
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+// QR code for https://chromaglow.studio/packages/, one number per row. A new address needs a new code.
+const QR='8tcfpb 4is9j5 6hdrh9 6h7q71 6h0k7x 4j7n7l 8tz2pr yi9s 6lsfb0 3ja3n5 26bh40 753oyy 58s3kc 1v3ugh 7amr2k 7u1w5u 4463ak 4mezud 5yq5n8 6a8pxe 5938c7 14ie7 8toq58 4j5slt 6h9nue 6hcpvz 6h5x4u 4ik6sq 8trn2s'.split(' ').map(v=>parseInt(v,36).toString(2).padStart(29,'0'));
+
+// A letter-size page to draw on. T keeps the words for a hidden text layer, so the PDF can be searched and read aloud. z makes the text smaller.
+function sheet(z){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),T=[],links=[];
+  const box=(X,Y,w,h,col)=>{x.fillStyle=col;x.fillRect(X,Y,w,h)};box(0,0,W,H,'#fff');
+  const put=(t,X,Y,s,f,col,w,right)=>{x.font=(w||400)+' '+s+'px '+f;const n=x.measureText(t).width;if(right)X-=n;x.fillStyle=col;x.fillText(t,X,Y);T.push([t,X,Y,s]);return n};
+  // Y is the top of the text, and the return value is where the next thing can start
+  const para=(t,X,Y,s,col,max,w)=>{s*=z;x.font=(w||400)+' '+s+'px '+SAN;const L=[];let l='';t.split(' ').forEach(q=>{const k=l?l+' '+q:q;if(l&&x.measureText(k).width>max){L.push(l);l=q}else l=k});L.push(l);L.forEach(k=>{put(k,X,Y+s,s,SAN,col,w);Y+=s*1.4});return Y};
+  const list=(a,X,Y,s,max)=>{a.forEach(t=>{x.fillStyle=SAGE;x.beginPath();x.arc(X+6,Y+s*z*.68,5,0,7);x.fill();Y=para(t,X+28,Y,s,MUT,max-28)+5*z});return Y};
+  const head=(t,Y,s)=>{put(t,M,Y+s*z*.8,s*z,SER,INK);return Y+s*z*1.15};
+  const link=(t,X,Y,s,url)=>{const n=put(t,X,Y,s,SAN,INK,600);box(X,Y+7,n,2,INK);links.push([X,Y-s,X+n,Y+10,url]);return n};
+  // Price cards side by side, all as tall as the tallest one. The first pass only measures.
+  const cards=(a,Y)=>{const g=30,w=(W-2*M-g*(a.length-1))/a.length,p=34,n=T.length;let h=0;
+    const one=(d,X)=>{if(d.best){x.font='600 20px '+SAN;const t='MOST POPULAR',m=x.measureText(t).width;box(X+w-m-34,Y,m+34,36,SAGE);put(t,X+w-m-17,Y+25,20,SAN,'#fff',600)}
+      put(d.name,X+p,Y+p+38*z,46*z,SER,INK);put(d.price,X+p,Y+p+98*z,46*z,SER,INK);return list(d.list,X+p,Y+p+122*z,25,w-2*p)+p-10};
+    a.forEach((d,i)=>h=Math.max(h,one(d,M+i*(w+g))-Y));T.length=n;box(M,Y,W-2*M,h,'#fff');
+    a.forEach((d,i)=>{const X=M+i*(w+g);box(X,Y,w,h,SOFT);if(d.best){x.strokeStyle=SAGE;x.lineWidth=4;x.strokeRect(X+2,Y+2,w-4,h-4)}one(d,X)});return Y+h};
+  const foot=(n,day)=>{box(M,H-150,W-2*M,2,LINE);put('Prices as of '+day+'. Please see chromaglow.studio/packages for current prices.',M,H-106,24,SAN,MUT);put('Page '+n+' of 2',W-M,H-106,24,SAN,MUT,400,true);
+    put('Andrew Parfenov · ChromaGlow Studio · chromaglow.studio · hello@chromaglow.studio · (612) 504-2090',M,H-68,24,SAN,INK)};
+  return {c,x,T,links,box,put,para,list,head,link,cards,foot};
+}
+const get=i=>card($(i)),shared=i=>card(document.querySelector('#'+i+' .pkg:not([id])'));
+function first(z,logo,photo,day){
+  const s=sheet(z),inc=shared('collections'),win=get('winter-offer');
+  if(logo)s.x.drawImage(logo,W-M-170,62,170,170);
+  s.put('Wedding photography packages',M,150,80,SER,INK);s.put('ChromaGlow Studio · Minneapolis, St. Paul and the Twin Cities',M,206,29,SAN,MUT);
+  let y=262;
+  if(photo){const w=W-2*M,h=400,sh=h*photo.width/w;s.x.drawImage(photo,0,(photo.height-sh)*.34,photo.width,sh,M,y,w,h);y+=h+44}
+  y=s.head('Wedding collections',y,58)+14;
+  y=s.cards(['collection-6','collection-8','collection-10'].map(get),y)+40*z;
+  y=s.head(inc.name,y,46)+8;y=s.list(inc.list,M,y,25,W-2*M)+26*z;
+  const top=y,n=s.T.length,offer=()=>{s.put(win.name,M+30,top+22+32*z,40*z,SER,INK);return s.para(win.notes[0],M+30,top+26+46*z,25,MUT,W-2*M-60)+22},b=offer();
+  s.T.length=n;s.box(M,top,W-2*M,b-top,SOFT);offer();y=b+36*z;
+  y=s.head('Optional extras',y,46)+8;
+  y=s.list([inc.notes[0],'Second photographer: '+get('second-photographer').notes[0],'RAW files: '+get('raw-files').notes[0]],M,y,25,W-2*M);
+  s.foot(1,day);s.bottom=y;return s;
+}
+function second(z,day){
+  const s=sheet(z),inc=shared('elopements'),cer=get('ceremony'),en=get('engagement'),g=60,w=(W-2*M-g)/2;
+  let y=s.head('Elopements',100,64)+14;
+  y=s.cards(['elopement-2','elopement-3','elopement-4'].map(get),y)+36*z;
+  y=s.head(inc.name,y,42)+8;y=s.list(inc.list,M,y,25,W-2*M)+4;y=s.para(inc.notes[0],M,y,25,INK,W-2*M)+46*z;
+  s.box(M,y,W-2*M,2,LINE);const top=y+34;
+  const col=(d,X,note)=>{s.put(d.name,X,top+38*z,48*z,SER,INK);s.put(d.price,X+w,top+38*z,48*z,SER,INK,400,true);const v=s.list(d.list,X,top+66*z,25,w);return note?s.para(note,X,v+6,25,INK,w):v};
+  y=Math.max(col(cer,M,cer.notes[0]),col(en,M+w+g,(en.notes.find(t=>/comes off/.test(t))||'').replace(/^And since/,'Since')))+42*z;
+  s.box(M,y,W-2*M,2,LINE);y+=34;const t0=y;
+  y=s.head('How to book',y,46)+8;
+  y=s.list(['Check your date on the website. You’ll hear back within one business day.','We talk for about 20 minutes, then you sign the agreement and pay a retainer to hold your date: 30% for wedding collections, 50% for elopements and Ceremony Coverage.','The balance is due 30 days before a wedding, or 14 days before an elopement or ceremony. An engagement session on its own is paid in full when you sign.'],M,y,25,W-2*M-320)+20;
+  let X=M+s.link('Check your date',M,y+30,28,SITE+'#inquire')+46;X+=s.link('Book a free call',X,y+30,28,SITE+'book/')+46;s.link('Plan your timeline',X,y+30,28,SITE+'guides/wedding-photo-timeline-builder');y+=50;
+  const u=7,n=29*u,qx=W-M-n-20,qy=t0+14,qt='Scan for current prices';s.x.fillStyle=INK;QR.forEach((r,i)=>[...r].forEach((b,j)=>{if(b==='1')s.x.fillRect(qx+j*u,qy+i*u,u,u)}));
+  s.x.font='600 23px '+SAN;s.put(qt,qx+n/2-s.x.measureText(qt).width/2,qy+n+38,23,SAN,INK,600);s.links.push([qx,qy,qx+n,qy+n,SITE+'packages/']);
+  s.foot(2,day);s.bottom=Math.max(y,qy+n+46);return s;
+}
+async function pages(){
+  try{await Promise.all(['60px '+SER,'400 24px '+SAN,'600 24px '+SAN].map(f=>document.fonts.load(f)))}catch(e){}
+  const [logo,photo]=await Promise.all([loadImg(document.querySelector('.logo .lg-light').src),loadImg('/hero-venues-1600.webp')]),day=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  // If the texts on this page get longer one day, the letters get a little smaller until everything fits
+  const fit=f=>{let s;for(let z=1;z>.7;z-=.04){s=f(z);if(s.bottom<=H-175)break}return s};
+  return [fit(z=>first(z,logo,photo,day)),fit(z=>second(z,day))];
+}
+async function makePdf(){
+  const P=await pages(),k=612/W,enc=new TextEncoder(),odd={'’':146,'‘':145,'“':147,'”':148,'–':150,'—':151};
+  const hex=t=>'<'+Array.from(t).map(ch=>{const n=odd[ch]||ch.codePointAt(0);return (n<256?n:63).toString(16).padStart(2,'0')}).join('')+'>';
+  const out=[],off=[];let len=0;const w=d=>{const u=typeof d==='string'?enc.encode(d):d;out.push(u);len+=u.length},obj=(i,d)=>{off[i]=len;w(i+' 0 obj\n');[].concat(d).forEach(w);w('\nendobj\n')};
+  w('%PDF-1.4\n');w(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(en-US)/ViewerPreferences<</DisplayDocTitle true>>>>');obj(2,'<</Type/Pages/Kids['+P.map((p,i)=>5+i*3+' 0 R').join(' ')+']/Count '+P.length+'>>');
+  obj(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');obj(4,'<</Title(ChromaGlow Studio packages and prices)/Author(ChromaGlow Studio)>>');
+  for(let i=0;i<P.length;i++){
+    const p=P[i],n=5+i*3,jpg=new Uint8Array(await (await new Promise(r=>p.c.toBlob(r,'image/jpeg',.9))).arrayBuffer());
+    const txt='q 612 0 0 792 0 0 cm /Im Do Q\nBT 3 Tr\n'+p.T.map(t=>'/F '+(t[3]*k).toFixed(2)+' Tf 1 0 0 1 '+(t[1]*k).toFixed(2)+' '+(792-t[2]*k).toFixed(2)+' Tm '+hex(t[0])+' Tj').join('\n')+'\nET';
+    const ann=p.links.map(l=>'<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect['+[l[0]*k,792-l[3]*k,l[2]*k,792-l[1]*k].map(v=>v.toFixed(2)).join(' ')+']/A<</S/URI/URI('+l[4]+')>>>>').join('');
+    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F 3 0 R>>/XObject<</Im '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R/Annots['+ann+']>>');obj(n+1,'<</Length '+txt.length+'>>\nstream\n'+txt+'\nendstream');
+    obj(n+2,['<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n',jpg,'\nendstream']);
+  }
+  const x0=len;w('xref\n0 '+off.length+'\n0000000000 65535 f \n'+off.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+off.length+'/Root 1 0 R/Info 4 0 R>>\nstartxref\n'+x0+'\n%%EOF');
+  return new Blob(out,{type:'application/pdf'});
+}
+// Phones get the share sheet (text, email, AirDrop). Computers get a download.
+const canShare=f=>matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]});
+btn.onclick=async()=>{const name='chromaglow-studio-packages.pdf';btn.disabled=true;say('Making your PDF…');
+  try{const blob=await makePdf(),file=new File([blob],name,{type:'application/pdf'});let done=false;
+    if(canShare(file)){try{await navigator.share({files:[file]});done=true;say('')}catch(e){if(e.name==='AbortError'){done=true;say('')}}}
+    if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('PDF downloaded.')}
+  }catch(e){say('The PDF wasn’t saved. Please try again.')}btn.disabled=false};
+try{if(canShare(new File([''],'a.pdf',{type:'application/pdf'})))btn.textContent='Share or save packages as PDF'}catch(e){}
+$('p-save').hidden=false;
+})();
 </script>
 </body></html>
