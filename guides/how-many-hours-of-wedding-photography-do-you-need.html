@@ -395,6 +395,8 @@ const say=m=>{const s=$('h-status');s.textContent=m;clearTimeout(say.t);say.t=se
 
 // ---- One-page PDF: drawn with the site's own fonts, with a hidden text layer so it can be searched, and links that work ----
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+// QR code for https://chromaglow.studio/#inquire, one number per row. A new address needs a new code.
+const QR='8tmsfz 4is5kx 6ghun1 6gfg4d 6gntct 4jk0n5 8tz2pr 4mww 589rxc 6dhvt 1n5m9a 5p25h2 6qw6vf 3we000 1dmtm7 83uluy 1mvg6a 3d5kvd 4jnxlf 1foto3 4iyi2c 15j4n 8tepg2 4j09wf 6gel0x 6hgh32 6gps7x 4iltn6 8ucsgq'.split(' ').map(v=>parseInt(v,36).toString(2).padStart(29,'0'));
 async function draw(){
   const W=1700,H=2200,M=130,SER='"Instrument Serif",Georgia,serif',SAN='"Figtree",system-ui,sans-serif',INK='#1b2523',MUT='#56625e',{o,p,alts}=now,links=[],T=[];
   try{await Promise.all(['60px '+SER,'400 24px '+SAN,'600 24px '+SAN].map(f=>document.fonts.load(f)))}catch(e){}
@@ -419,6 +421,8 @@ async function draw(){
   put('Next step',M,y+36,42,SER,INK);y+=88;
   let X=M+link('Check your date',M,y,30,'https://chromaglow.studio/#inquire')+50;X+=link('See what’s included',X,y,30,'https://chromaglow.studio/packages/')+50;
   if(o.kind!=='elope')link('Build your timeline',X,y,30,'https://chromaglow.studio/guides/'+$('h-plan').getAttribute('href'));
+  const qx=W-M-218,qy=H-400;x.fillStyle=INK;QR.forEach((r,i)=>[...r].forEach((b,j)=>{if(b==='1')x.fillRect(qx+j*6,qy+i*6,6,6)}));
+  x.font='600 24px '+SAN;const qt='Scan to check your date';put(qt,qx+87-x.measureText(qt).width/2,qy+210,24,SAN,INK,600);links.push([qx,qy,qx+174,qy+174,'https://chromaglow.studio/#inquire']);
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   x.fillStyle='#c9d0ca';x.fillRect(M,H-166,W-2*M,2);put('An estimate from prices on '+today+'. I’ll confirm your quote when you check your date.',M,H-122,24,SAN,MUT);
   put('Andrew Parfenov · ChromaGlow Studio · chromaglow.studio · hello@chromaglow.studio · (612) 504-2090',M,H-84,24,SAN,INK);
