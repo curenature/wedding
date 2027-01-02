@@ -285,6 +285,7 @@ form label,form input,form select,form textarea{min-width:0;max-width:100%}
   <section id="inquire">
     <h2>Check your date</h2>
     <p style="color:var(--muted);max-width:50ch">Tell me a little about your wedding. I’m Andrew, and I reply to every inquiry personally within one business day. Prefer to talk? <a href="book/">Book a free call</a>.</p>
+    <p id="from-quiz" hidden style="max-width:50ch"><strong>Your quiz answers are in the form.</strong> Add your names, email and date, and change anything you like.</p>
     <form id="inquiry" action="https://formspree.io/f/mbgydawq" method="POST">
       <input type="hidden" name="_subject" value="New wedding inquiry from chromaglow.studio">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -340,6 +341,13 @@ var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_mnSCEixpqKJM
 (function(){var d=document.querySelector('#inquiry [name=date]');if(!d)return;var t=new Date();d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 d.addEventListener('input',function(){d.setCustomValidity(d.value&&d.value<d.min?'Please choose a date in the future.':'')});})();
 (function(){var p=new URLSearchParams(location.search).get('package');var s=document.querySelector('#inquiry [name=package]');if(p!=='engagement'||!s)return;s.value='Engagement Session (1 hour)';})();
+// Coming from the hours quiz: choose the suggested package and put the answers in the message box. Used once, within an hour.
+(function(){var q=null;try{q=JSON.parse(sessionStorage.getItem('quizPlan'));sessionStorage.removeItem('quizPlan');}catch(e){}
+if(!q||!q.text||!(Date.now()-q.at<36e5))return;
+var form=document.getElementById('inquiry'),s=form.querySelector('[name=package]'),m=form.querySelector('[name=message]'),n=document.getElementById('from-quiz');
+for(var i=0;i<s.options.length;i++)if(s.options[i].value.indexOf(q.pick+' (')===0)s.selectedIndex=i;
+m.value=q.text+'\n\n';m.rows=Math.min(q.text.split('\n').length+3,16);n.hidden=false;
+form.addEventListener('reset',function(){n.hidden=true;m.rows=4;});})();
 // "Who can I thank?" shows only when they pick "A friend or past couple".
 (function(){var form=document.getElementById('inquiry'),h=form.querySelector('[name=heard]'),w=document.getElementById('thank');
 function sync(){var on=h.value==='A friend or past couple';w.hidden=!on;w.querySelector('input').disabled=!on;}

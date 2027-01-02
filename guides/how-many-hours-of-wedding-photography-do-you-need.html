@@ -182,7 +182,7 @@ nav.open{display:flex}nav a{padding:.9rem 1rem;font-size:1.05rem}.navcta{text-al
 </form>
 <div class="hq-out" id="h-out">
 <div role="status"><h3 id="h-pick" tabindex="-1"></h3><p class="hq-price" id="h-price"></p><p id="h-why"></p></div>
-<div class="hq-acts"><button class="btn" type="button" id="h-pdf">Save as PDF</button><a class="hq-ghost" href="../#inquire" style="text-decoration:none">Check Your Date</a><span id="h-status" role="status"></span></div>
+<div class="hq-acts"><button class="btn" type="button" id="h-pdf">Save as PDF</button><a class="hq-ghost" id="h-ask" href="../#inquire" style="text-decoration:none">Check your date with this plan</a><span id="h-status" role="status"></span></div>
 <div class="hq-alts" id="h-alts" hidden><strong id="h-alts-t"></strong><div id="h-alts-b"></div></div>
 <p class="fine" id="h-see"><a href="#h-more">See how the hours add up</a></p>
 </div>
@@ -304,7 +304,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 </script>
 <script>
 (function(){
-// Hours quiz. Nothing is saved or sent. The times and rules match the timeline builder, and the prices match the packages page: change them together.
+// Hours quiz. Nothing is sent. "Check your date with this plan" hands the answers to the home page form in this browser tab. The times and rules match the timeline builder, and the prices match the packages page: change them together.
 const $=i=>document.getElementById(i),form=$('h-form');if(!form)return;
 const PRICE={6:3800,8:4200,10:4800},ELOPE={2:1600,3:2200,4:2800},HOUR=400,WINTER_HOURS=1,WINTER_MONTHS=[1,2,3];
 const BUFFER=30,COUPLE_FL=45,COUPLE=30,DINNER=120,DANCES=30,GOLD=20,CEREMONY=990,EXIT=1320; // 4:30 pm ceremony, 10 pm send-off
@@ -394,6 +394,13 @@ function render(){
   $('h-plan').href='wedding-photo-timeline-builder#'+q;
 }
 form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());
+// The home page reads this once, chooses the package and puts the text in the message box, where the couple can change it.
+function answers(){
+  const {o,p}=now,NAMES=o.kind==='elope'?{spots:'Places for photos',dinner:'Stay for a small dinner or celebration'}:{month:'Month',ready:'Getting ready',readydrive:'Where we get ready',look:'First look',length:'Ceremony',drive:'Reception',family:'Family groupings',party:'Wedding party',end:'Last thing photographed',golden:'Sunset photo break'};
+  const L=Object.keys(NAMES).filter(k=>k!=='readydrive'||o.ready).map(k=>{const e=form.elements[k];return NAMES[k]+': '+(e.options?e.selectedOptions[0]:form.querySelector('[name='+k+']:checked').parentNode).textContent.trim()});
+  return 'Our answers from the hours quiz\nSuggested: '+p.title+', '+hrs(p.hours)+', '+money(p.price)+'\n'+L.join('\n');
+}
+$('h-ask').addEventListener('click',()=>{try{sessionStorage.setItem('quizPlan',JSON.stringify({pick:now.p.title.split(' ')[0]+' '+now.p.pick,text:answers(),at:Date.now()}))}catch(e){}});
 const say=m=>{const s=$('h-status');s.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>s.textContent='',5000)};
 
 // ---- One-page PDF: drawn with the site's own fonts, with a hidden text layer so it can be searched, and links that work ----
